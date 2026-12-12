@@ -1,0 +1,2136 @@
+{
+ "sklearn_version": "1.9.1",
+ "model_name": "LightGBM",
+ "threshold": 0.5368962012082836,
+ "features": [
+  "log_response_time",
+  "log_item_price",
+  "days_since_order",
+  "report_hour",
+  "report_dow",
+  "rt_invalid",
+  "has_order_id",
+  "channel_name",
+  "category",
+  "Sub-category",
+  "Product_category",
+  "Tenure Bucket",
+  "Agent Shift",
+  "Agent_name",
+  "Supervisor",
+  "Manager"
+ ],
+ "test_metrics": {
+  "Model": "LightGBM (tuned)",
+  "Threshold": 0.537,
+  "Accuracy": 0.6953206844372017,
+  "Precision": 0.30670147954743254,
+  "Recall": 0.5846051758460518,
+  "F1": 0.4023290329946341,
+  "ROC_AUC": 0.7202041236510813,
+  "PR_AUC": 0.3790136285191128,
+  "Balanced_Acc": 0.6517393468163065,
+  "MCC": 0.24465439784191648
+ },
+ "all_models": {
+  "Logistic Regression": {
+   "Model": "Logistic Regression (tuned)",
+   "Threshold": 0.544,
+   "Accuracy": 0.7142940286346177,
+   "Precision": 0.3171202470565528,
+   "Recall": 0.5451227604512277,
+   "F1": 0.40097620500305065,
+   "ROC_AUC": 0.7142777521950079,
+   "PR_AUC": 0.3611450583727483,
+   "Balanced_Acc": 0.6477025434102552,
+   "MCC": 0.2448095488604992
+  },
+  "Random Forest": {
+   "Model": "Random Forest (tuned)",
+   "Threshold": 0.511,
+   "Accuracy": 0.6927016645326505,
+   "Precision": 0.30566037735849055,
+   "Recall": 0.5912408759124088,
+   "F1": 0.40298507462686567,
+   "ROC_AUC": 0.7152401464912285,
+   "PR_AUC": 0.3681048394212388,
+   "Balanced_Acc": 0.6527632950990616,
+   "MCC": 0.24541688681789084
+  },
+  "XGBoost": {
+   "Model": "XGBoost (tuned)",
+   "Threshold": 0.553,
+   "Accuracy": 0.7138866255383541,
+   "Precision": 0.31864988558352403,
+   "Recall": 0.5544127405441274,
+   "F1": 0.40469847420682975,
+   "ROC_AUC": 0.7196946552264849,
+   "PR_AUC": 0.37689228009525644,
+   "Balanced_Acc": 0.6511123555910925,
+   "MCC": 0.24960813795937073
+  },
+  "LightGBM": {
+   "Model": "LightGBM (tuned)",
+   "Threshold": 0.537,
+   "Accuracy": 0.6953206844372017,
+   "Precision": 0.30670147954743254,
+   "Recall": 0.5846051758460518,
+   "F1": 0.4023290329946341,
+   "ROC_AUC": 0.7202041236510813,
+   "PR_AUC": 0.3790136285191128,
+   "Balanced_Acc": 0.6517393468163065,
+   "MCC": 0.24465439784191648
+  }
+ },
+ "overall_low_csat": 0.1754338994494046,
+ "n_rows": 85907,
+ "options": {
+  "channel_name": [
+   "Email",
+   "Inbound",
+   "Outcall"
+  ],
+  "category_to_sub": {
+   "App/website": [
+    "App/website Related",
+    "Issues with Shopzilla App"
+   ],
+   "Cancellation": [
+    "Not Needed",
+    "Return cancellation"
+   ],
+   "Feedback": [
+    "UnProfessional Behaviour"
+   ],
+   "Offers & Cashback": [
+    "Affiliate Offers",
+    "Instant discount",
+    "Other Cashback"
+   ],
+   "Onboarding related": [
+    "Commission related",
+    "Seller onboarding"
+   ],
+   "Order Related": [
+    "Customer Requested Modifications",
+    "Delayed",
+    "General Enquiry",
+    "Installation/demo",
+    "Invoice request",
+    "Order Verification",
+    "Order status enquiry",
+    "Priority delivery",
+    "Seller Cancelled Order",
+    "Unable to track"
+   ],
+   "Others": [
+    "Call back request",
+    "Call disconnected",
+    "Non Order related",
+    "Others"
+   ],
+   "Payments related": [
+    "Billing Related",
+    "Card/EMI",
+    "Online Payment Issues",
+    "PayLater related",
+    "Payment pending",
+    "Payment related Queries",
+    "Wallet related",
+    "e-Gift Voucher"
+   ],
+   "Product Queries": [
+    "Life Insurance",
+    "Policy Related",
+    "Product Specific Information",
+    "Warranty related"
+   ],
+   "Refund Related": [
+    "COD Refund Details",
+    "Refund Enquiry",
+    "Refund Related Issues"
+   ],
+   "Returns": [
+    "Damaged",
+    "Exchange / Replacement",
+    "Fraudulent User",
+    "General Enquiry",
+    "Missing",
+    "Product related Issues",
+    "Return request",
+    "Reverse Pickup Enquiry",
+    "Self-Help",
+    "Service Center - Service Denial",
+    "Service Centres Related",
+    "Technician Visit",
+    "Wrong"
+   ],
+   "Shopzilla Related": [
+    "Account updation",
+    "General Enquiry",
+    "Other Account Related Issues",
+    "Shopzila Premium Related",
+    "Shopzilla Rewards",
+    "Signup Issues",
+    "Unable to Login"
+   ]
+  },
+  "Product_category": [
+   "Affiliates",
+   "Books & General merchandise",
+   "Electronics",
+   "Furniture",
+   "GiftCard",
+   "Home",
+   "Home Appliences",
+   "LifeStyle",
+   "Mobile",
+   "No order details"
+  ],
+  "Tenure Bucket": [
+   "On Job Training",
+   "0-30",
+   "31-60",
+   "61-90",
+   ">90"
+  ],
+  "Agent Shift": [
+   "Afternoon",
+   "Evening",
+   "Morning",
+   "Night",
+   "Split"
+  ]
+ },
+ "hierarchy": {
+  "Emily Chen": {
+   "Amelia Tanaka": [
+    "Amanda Benjamin",
+    "April Hall",
+    "Emily Mckenzie",
+    "Lisa Wall",
+    "Mark Gonzalez",
+    "Oscar Mcdowell",
+    "Ronald Anderson",
+    "Sandra Richardson",
+    "Timothy Johnson",
+    "Troy Nguyen"
+   ],
+   "Elijah Yamaguchi": [
+    "Anthony Diaz",
+    "Brandy Baker",
+    "Brian Mcguire",
+    "Brian Young",
+    "Daniel Dalton",
+    "David Warren",
+    "Deborah Smith",
+    "Dr. Heather Lewis",
+    "Jean Marshall",
+    "Jessica Santos",
+    "Jorge Ingram",
+    "Joshua Valdez",
+    "Kenneth Howell",
+    "Kimberly Browning",
+    "Mary Hughes",
+    "Melissa Robinson",
+    "Patricia Duarte",
+    "Penny Lam",
+    "Ronald Garcia",
+    "Ruben Horton",
+    "Stacey Stokes",
+    "Stacy Morales",
+    "Stanley Moss"
+   ],
+   "Ethan Nakamura": [
+    "Anita Harris",
+    "Brandy Foley",
+    "Brittany Thornton",
+    "Jacqueline Meadows",
+    "Kathryn Jones",
+    "Michael Cooper",
+    "Rachel Parker",
+    "Scott Sanchez",
+    "Todd Floyd"
+   ],
+   "Harper Wong": [
+    "Craig Hall",
+    "David Parker",
+    "Jessica Nixon",
+    "Julie Mahoney",
+    "Melissa Russell",
+    "Monica Edwards",
+    "Stanley Hogan"
+   ],
+   "Isabella Wong": [
+    "Alan Cruz",
+    "Carolyn Roberts",
+    "Christina Lopez",
+    "David Meyers",
+    "Jamie Knapp",
+    "Jeffrey Ross",
+    "John Mccall",
+    "Kelly Moore DDS",
+    "Lisa Wilson",
+    "Matthew Rodriguez",
+    "Melody Jackson",
+    "Morgan Smith",
+    "Mrs. Heather Williams",
+    "Victoria Collins",
+    "Wayne Jimenez"
+   ],
+   "Jacob Sato": [
+    "Alisha Campos",
+    "Chloe Roberts",
+    "Claudia Massey",
+    "Dawn Copeland",
+    "Dawn Holloway",
+    "Grace Martin",
+    "Kristi Nash",
+    "Lauren Juarez",
+    "Luke Finley",
+    "Michael Stevens",
+    "Samantha Jones",
+    "Sean Walters",
+    "Sharon Stephenson",
+    "Steven Gates",
+    "Theresa Perry"
+   ],
+   "Landon Tanaka": [
+    "Anna Miller",
+    "Brittany Tran",
+    "Carlos Curtis",
+    "Charles Huff",
+    "Eric Miller MD",
+    "Jessica Kelly",
+    "Joshua Rose",
+    "Kristina Foster",
+    "Linda Murray",
+    "Melinda Montgomery",
+    "Monique Andersen",
+    "Paula Castillo",
+    "Samuel Mccoy",
+    "Tracy Dickerson MD"
+   ],
+   "Layla Taniguchi": [
+    "Dennis Miller",
+    "Diana White",
+    "Janet Turner",
+    "John Nelson",
+    "Jonathan Larsen",
+    "Joseph Gibson",
+    "Kathleen Johnson",
+    "Katrina Summers",
+    "Michael Brady",
+    "Stephanie Neal",
+    "Tammy Brewer",
+    "Tina Carroll"
+   ],
+   "Logan Lee": [
+    "Amy Gonzalez",
+    "Austin Robinson",
+    "Bonnie Jimenez",
+    "Charles Williamson",
+    "Christine Gray",
+    "Cindy Stewart",
+    "Courtney Richardson",
+    "Dakota Collins",
+    "Daniel Woods",
+    "Darren Watson",
+    "Donna Miller",
+    "Erin Le",
+    "Gina Richards",
+    "Jacob Hendricks",
+    "Joanna Wright",
+    "Karen Williams",
+    "Megan Henderson",
+    "Melissa Murray",
+    "Michael Thomas",
+    "Rebecca Walker",
+    "Robert Lewis",
+    "Sara Campbell",
+    "Sarah Thomas",
+    "Shari Martinez",
+    "Sheena Williams"
+   ],
+   "Madison Kim": [
+    "Andrea Hart",
+    "Anthony Hayes",
+    "Douglas Tucker",
+    "Glenda Powell",
+    "Jessica Hahn",
+    "Kelsey Richardson",
+    "Kristen Walker",
+    "Mike Frost",
+    "Pamela Robinson"
+   ],
+   "Mia Patel": [
+    "Aaron Edwards",
+    "Alicia Burton",
+    "Amanda Hughes",
+    "Anita Roberts",
+    "Antonio Wilson",
+    "Benjamin Taylor",
+    "Charlotte Thomas",
+    "Chelsea Johnson",
+    "Donald Jordan",
+    "Elizabeth Lopez",
+    "Joel Garcia",
+    "Joshua Franklin",
+    "Kelsey Massey",
+    "Kristine Banks",
+    "Lori Daugherty",
+    "Micheal Morgan",
+    "Michelle Reeves",
+    "Sabrina Santiago",
+    "Tiffany Smith",
+    "Zachary Simpson"
+   ],
+   "Mia Yamamoto": [
+    "Cory Collins",
+    "Kelsey Garcia",
+    "Richard Oconnor",
+    "Robert Cook"
+   ],
+   "Nathan Patel": [
+    "Adam Hernandez",
+    "Adrian Johnson",
+    "Andrew Aguilar",
+    "Carla Morgan",
+    "Edward Hawkins",
+    "John Joseph",
+    "Kayla Martin",
+    "Morgan Zavala"
+   ],
+   "Noah Patel": [
+    "Amanda Proctor",
+    "Gloria Walker",
+    "Hayley Smith",
+    "Jennifer Cruz",
+    "John Buchanan",
+    "Joshua Watson",
+    "Kimberly Davidson",
+    "Laura Beck",
+    "Linda Foster",
+    "Lisa Zamora",
+    "Luis Ramsey",
+    "Mark Pollard",
+    "Miss Patricia Mack DDS",
+    "Mr. William Adams MD",
+    "Nancy Singh",
+    "Tammy Lane",
+    "Whitney James"
+   ],
+   "Olivia Wang": [
+    "Christine Myers",
+    "Cynthia Sheppard",
+    "David Butler",
+    "Edward Taylor",
+    "Gina Henderson",
+    "Katherine Walker",
+    "Ryan Jackson",
+    "Ryan Thompson",
+    "Scott Murphy",
+    "Tracy Weaver",
+    "Trevor Turner"
+   ],
+   "Zoe Yamamoto": [
+    "Angela Brown",
+    "Ashlee Johnson",
+    "Bruce Martin",
+    "Emily Hernandez",
+    "Ernest Harrington",
+    "Melissa Taylor",
+    "Russell Ramsey",
+    "Steven Wall",
+    "Taylor Nelson",
+    "William Munoz"
+   ]
+  },
+  "Jennifer Nguyen": {
+   "Abigail Suzuki": [
+    "Adam Barnett",
+    "Amanda Miller",
+    "Amanda Rodriguez",
+    "Anna Brown",
+    "Ariana Young",
+    "Carolyn Norman",
+    "Christine Jackson",
+    "Crystal Dunlap",
+    "Douglas Pitts",
+    "Erin Fischer",
+    "Gregory Becker",
+    "Hannah Harding",
+    "Jasmin Rasmussen",
+    "Jeffery Galvan",
+    "Jerry Green",
+    "Jessica Allen",
+    "Jordan Wilson",
+    "Kathy Stevenson",
+    "Kimberly Miller",
+    "Kyle Barrett",
+    "Lisa Lawrence",
+    "Matthew Calderon",
+    "Michael Carson",
+    "Michele Roberts",
+    "Natasha Hunter",
+    "Paul Roach",
+    "Peter Thomas",
+    "Samantha Reeves",
+    "Samuel Douglas",
+    "Shelly Bell",
+    "Veronica Wallace",
+    "Victoria Butler"
+   ],
+   "Alexander Tanaka": [
+    "Debra Hanson"
+   ],
+   "Austin Johnson": [
+    "Alexandra Barron"
+   ],
+   "Ava Wong": [
+    "Amanda Morse",
+    "Carmen Lyons",
+    "Christopher Chan",
+    "David Copeland",
+    "Deborah Brown",
+    "Franklin Bradley",
+    "Jacob Moore",
+    "James Pineda",
+    "Jamie Butler",
+    "Joshua Ortiz",
+    "Kenneth Holt",
+    "Melanie Anderson",
+    "Michael Barrett",
+    "Michelle Larson",
+    "Nicole Choi",
+    "Sarah Henderson",
+    "Sheri Hood",
+    "Tammy Gould",
+    "Victoria Scott"
+   ],
+   "Brayden Wong": [
+    "Alexis Murray",
+    "Herbert Rodriguez",
+    "James Padilla",
+    "John Ramirez",
+    "Mark Lucas",
+    "Paul Gill",
+    "Sara Juarez"
+   ],
+   "Carter Park": [
+    "Adrian Branch",
+    "Alyssa Ford",
+    "Amber Brown",
+    "Angela Booker MD",
+    "Angela Reid",
+    "Anthony Shaffer",
+    "Ashley Ward",
+    "Carla Anderson",
+    "Carolyn Goodman DVM",
+    "Chelsea Crawford",
+    "Craig Ruiz",
+    "David Harrell",
+    "David Williamson",
+    "Elijah Hoffman",
+    "Guy Duncan",
+    "Jeremy Bates",
+    "Jessica Powell",
+    "Jessica Sawyer",
+    "Kara Jordan",
+    "Kenneth Murphy",
+    "Kimberly Morris",
+    "Lisa Johnson",
+    "Lorraine Smith",
+    "Mark Fitzpatrick",
+    "Marvin Rivera",
+    "Michael Rodriguez",
+    "Michelle Whitehead",
+    "Sarah Taylor",
+    "Scott Chang",
+    "Steven Buckley",
+    "Steven Murillo",
+    "Susan Salazar",
+    "Thomas White",
+    "Timothy Wilson",
+    "Todd Bennett",
+    "Veronica Smith"
+   ],
+   "Charlotte Suzuki": [
+    "Andrea Wilkerson",
+    "Elizabeth Reid",
+    "Gregory Davenport",
+    "Jose Roberts",
+    "Lauren Dominguez",
+    "Linda Butler",
+    "Michael Dunlap",
+    "Scott Pierce",
+    "Stephanie Schultz",
+    "Victoria Douglas",
+    "Whitney Cross DVM"
+   ],
+   "Dylan Kim": [
+    "Catherine Cain",
+    "Craig Gonzales",
+    "Pamela Hughes",
+    "Terri Lopez"
+   ],
+   "Emma Park": [
+    "Amanda Cook",
+    "Danielle Morris",
+    "David Byrd",
+    "David Mayer",
+    "Dylan Stevens",
+    "James Cunningham",
+    "John Miller",
+    "Joseph Hines",
+    "Kathy Weber",
+    "Kim Barnes",
+    "Michael Jenkins",
+    "Michael Perez",
+    "Rachel Barnes",
+    "Sandra Pierce",
+    "Sergio Carrillo",
+    "Sierra Walker DDS",
+    "Steven Moreno",
+    "Vincent Hayes"
+   ],
+   "Ethan Nakamura": [
+    "Anna Thompson",
+    "Brenda Suarez",
+    "Casey Baldwin",
+    "Eric Williams",
+    "James Howard",
+    "Jesse Davis",
+    "John Dean",
+    "Makayla Randall",
+    "Michael Abbott",
+    "Michael Ellison",
+    "Michael Reilly",
+    "Nathan Nguyen",
+    "Sarah Frazier",
+    "Tammy Thomas"
+   ],
+   "Ethan Tan": [
+    "Brian Koch",
+    "Madison Flores",
+    "Mary Orr"
+   ],
+   "Evelyn Kimura": [
+    "Andrea Beck",
+    "Catherine Gibson",
+    "Chad Wells",
+    "Christopher Jones",
+    "Debbie Gomez",
+    "Jaime Henderson",
+    "Jennifer Webster",
+    "John Adkins",
+    "Karen Bullock",
+    "Laura Smith",
+    "Matthew Callahan",
+    "Matthew Reynolds",
+    "Michael Davis",
+    "Ryan Bishop III",
+    "Tyler Duran",
+    "William Scott"
+   ],
+   "Jackson Park": [
+    "Louis Herrera",
+    "Monica Newton"
+   ],
+   "Jacob Sato": [
+    "Abigail Gonzalez",
+    "Alexis Parrish DVM",
+    "Brandon Escobar",
+    "Brent Palmer",
+    "Christopher Roberson",
+    "Cristina Harris",
+    "Dawn Porter",
+    "James Tran",
+    "Randall Mercer",
+    "Sarah Ross",
+    "Stacy Sims",
+    "Travis Jones",
+    "Zachary Collins"
+   ],
+   "Landon Tanaka": [
+    "Ashley Lawson",
+    "Diana Thomas",
+    "Jonathan Davies",
+    "Laura Patel",
+    "Mr. Allen Fisher",
+    "Shane Payne"
+   ],
+   "Lily Chen": [
+    "Chris White",
+    "Ian Boone",
+    "Samantha Harmon"
+   ],
+   "Logan Lee": [
+    "Allison Huang",
+    "Christine Fuller",
+    "Diana Dudley",
+    "Jennifer Cline",
+    "Jill Bird",
+    "Sarah Watts",
+    "Theresa Moore",
+    "Wanda Kelly"
+   ],
+   "Lucas Singh": [
+    "Alicia Schultz",
+    "Amy Watson",
+    "James Blevins",
+    "Jennifer Jones",
+    "Marcus Lynch",
+    "Nicole Gallagher"
+   ],
+   "Mason Gupta": [
+    "Aaron Romero",
+    "Alexander Mata",
+    "Alexandra Davis",
+    "Andrea Oconnor",
+    "Anna Lawrence",
+    "Ariana Chavez",
+    "Dana Bridges",
+    "Dana Smith",
+    "David Steele",
+    "Eric Smith",
+    "Gregory Andrews",
+    "Heather Baker",
+    "James Abbott",
+    "Jennifer Vazquez",
+    "Joe Walls",
+    "Juan Moore",
+    "Kathy Price",
+    "Kyle Jones",
+    "Lauren Martin",
+    "Lisa Padilla",
+    "Mary Quinn",
+    "Melanie Cortez",
+    "Melissa Woods",
+    "Michael Hart",
+    "Michelle Williams",
+    "Mr. Jonathan Hernandez MD",
+    "Rebecca Martin",
+    "Richard Buchanan",
+    "Richard Smith",
+    "Sara Moreno",
+    "Sean Williams",
+    "Sharon Meyers",
+    "Teresa George",
+    "William Townsend"
+   ],
+   "Mia Patel": [
+    "Anthony Jackson",
+    "Erin Meadows",
+    "Lance Case",
+    "Lisa Lopez",
+    "Mr. Gregory Payne",
+    "Paul Montgomery",
+    "Savannah Keller",
+    "Stephanie Holmes"
+   ],
+   "Mia Yamamoto": [
+    "Brittney Key",
+    "Olivia Villa",
+    "Shane Humphrey",
+    "William Mueller"
+   ],
+   "Nathan Patel": [
+    "Charles Moore",
+    "Chelsey Hodges",
+    "Christopher Schneider",
+    "Corey Brown",
+    "Curtis Diaz",
+    "Danny Li",
+    "Elizabeth Guerra",
+    "Holly Glover",
+    "Jenna Jacobson",
+    "Jennifer Moore",
+    "Julie Hart",
+    "Mario Simpson",
+    "Roger Turner",
+    "Stephanie Stewart",
+    "Steven Wilson",
+    "Wendy Mitchell"
+   ],
+   "Noah Patel": [
+    "Olivia Alvarez"
+   ],
+   "Olivia Suzuki": [
+    "Alicia Payne",
+    "Angela Harris",
+    "Anthony Bowen",
+    "Brian Williams",
+    "Crystal Walsh",
+    "Daniel Jones",
+    "David Rojas",
+    "Eric Nixon MD",
+    "Gregg Perez",
+    "James Duncan",
+    "Jennifer Morris",
+    "John Perry",
+    "Katherine Simpson",
+    "Lisa May",
+    "Lisa Singleton",
+    "Mark Taylor",
+    "Mary Ross",
+    "Meghan Holmes",
+    "Mr. Albert Clark DDS",
+    "Nicholas Payne",
+    "Patrick Shelton",
+    "Robert Lawrence",
+    "Tim Mcintosh II",
+    "Virginia Hoffman",
+    "William Austin"
+   ],
+   "Sophia Chen": [
+    "Joe Chapman",
+    "Misty Castillo",
+    "Nathan Allen"
+   ],
+   "Sophia Sato": [
+    "Donna Lee"
+   ],
+   "William Park": [
+    "Anthony Hancock",
+    "Carolyn Lewis",
+    "Christopher Schultz",
+    "Daniel May",
+    "Joshua Oliver",
+    "Robert White",
+    "Stephanie Hammond",
+    "Thomas Hayes",
+    "Tracey Park"
+   ],
+   "Wyatt Kim": [
+    "Amy Bell",
+    "Crystal Davis",
+    "Dr. Andrew Bowers",
+    "Jake Chapman",
+    "Justin Willis",
+    "Kara Herrera",
+    "Mark Garcia",
+    "Nicole Thomas",
+    "Penny Bradley",
+    "Rhonda Martin DVM",
+    "Thomas Martin",
+    "Timothy Cline",
+    "Victoria Anderson"
+   ]
+  },
+  "John Smith": {
+   "Aiden Patel": [
+    "Andrew Davis",
+    "Ashley Espinoza",
+    "Briana Patton",
+    "Christina Lewis",
+    "Dana Taylor",
+    "Daryl Martin",
+    "Elizabeth Rivera",
+    "Gabriel Hansen",
+    "James Jordan",
+    "Jenna Moore",
+    "Jennifer Munoz",
+    "John Barrett",
+    "John Jones",
+    "Joseph Bradley",
+    "Kelly Martin",
+    "Kenneth Martin",
+    "Kenneth Wilson",
+    "Kevin Scott",
+    "Melanie Lee",
+    "Micheal Wagner",
+    "Michelle Hart",
+    "Norma Davis",
+    "Rachel Peters",
+    "Ronnie Romero",
+    "Stacy Singh",
+    "Thomas Lewis",
+    "Timothy Huff"
+   ],
+   "Brayden Wong": [
+    "Alexa Mcpherson",
+    "Bradley Nelson",
+    "Chris Davenport",
+    "Craig Henderson",
+    "Douglas Smith",
+    "Dylan Day",
+    "Gregory Robinson",
+    "Haley Chambers DDS",
+    "Hunter Hoffman",
+    "James Williams",
+    "Jeremy Cooper",
+    "John Carrillo",
+    "Joshua Webb",
+    "Kathleen Mcgee",
+    "Luis Werner",
+    "Michael Olsen",
+    "Mr. George Hall Jr.",
+    "Patricia Anderson",
+    "Patricia Moore",
+    "Rebecca James",
+    "Robert Lara",
+    "Samantha Miller",
+    "Samuel Blankenship",
+    "Sara Hall",
+    "Scott Bell"
+   ],
+   "Elijah Yamaguchi": [
+    "Amanda Martinez",
+    "Amanda Sloan",
+    "Amy Berry",
+    "Andrew Barrett",
+    "Benjamin Gomez",
+    "Brenda Cox",
+    "Darren Hoffman",
+    "Elijah Henderson",
+    "Garrett Kim",
+    "Judy Gonzalez",
+    "Katrina Rodriguez",
+    "Lee Allen PhD",
+    "Mario Terrell",
+    "Michael Liu",
+    "Michael Silva",
+    "Nicole Green",
+    "Patty Gutierrez",
+    "Paul Ryan",
+    "Ryan Jefferson",
+    "Scott Scott",
+    "Tamara Washington",
+    "Veronica Howell"
+   ],
+   "Emily Yamashita": [
+    "Allison Wheeler",
+    "Amanda Brown",
+    "Brittany Nunez",
+    "Diana Terry",
+    "Franklin Dixon",
+    "Jacob Hester",
+    "Jasmine Reed",
+    "Jenna Larson",
+    "Jesse Miller",
+    "Jessica Daugherty",
+    "Megan Preston",
+    "Samantha Warner",
+    "Stephanie Simpson",
+    "Steven Cline",
+    "Taylor Harvey"
+   ],
+   "Emma Park": [
+    "Alexandra Harris",
+    "Anthony Kerr",
+    "Anthony Taylor",
+    "Ashley Robinson",
+    "Brian Wilson PhD",
+    "Chad Nielsen",
+    "Christine Lewis",
+    "Cole Moore",
+    "Curtis Hill",
+    "Desiree Newton",
+    "Elizabeth Rose",
+    "Jessica Wright",
+    "Katrina Mendoza",
+    "Laura Pratt",
+    "Levi Bridges",
+    "Mackenzie Phillips",
+    "Mackenzie Scott MD",
+    "Mary Powell",
+    "Melinda Mills",
+    "Melvin Pace",
+    "Michael Larson",
+    "Michelle Cunningham",
+    "Molly Lozano",
+    "Patricia Holmes",
+    "Paul Mack",
+    "Paula Wilkins",
+    "Philip Harmon",
+    "Robert Miranda",
+    "Stacey Miller",
+    "Stephanie Thompson",
+    "Steve Washington",
+    "Susan Wolf",
+    "Theresa Wilson",
+    "Tristan Holt",
+    "Tyler Miller"
+   ],
+   "Ethan Tan": [
+    "Bobby Rodriguez",
+    "Evan Ramsey",
+    "Jesse Shaffer",
+    "Jessica Acosta",
+    "Michelle Clark",
+    "Nathan Jones",
+    "Ronald Houston",
+    "William Morris"
+   ],
+   "Evelyn Kimura": [
+    "Betty Schmidt",
+    "Caitlin Johnson",
+    "Carol Reid",
+    "Claudia Jones",
+    "Dustin Deleon",
+    "Erin Smith MD",
+    "Jacqueline Santiago",
+    "Jennifer Cox",
+    "Jose Herrera",
+    "Judith Wyatt",
+    "Karen Schultz",
+    "Kayla Wilson",
+    "Kevin Griffin",
+    "Kristin Beasley",
+    "Leslie Houston",
+    "Mrs. Sandra Johnson",
+    "Ms. Karen Moore",
+    "Nathaniel Smith",
+    "Noah Chase",
+    "Samuel Beck",
+    "Travis Gardner",
+    "Virginia Diaz",
+    "William Little MD"
+   ],
+   "Isabella Wong": [
+    "Katherine Kirby",
+    "William Hall"
+   ],
+   "Jackson Park": [
+    "Douglas Savage",
+    "Jennifer Day",
+    "Michelle Garrison",
+    "Nicole Cummings",
+    "Pamela Stevens",
+    "William Gallagher"
+   ],
+   "Landon Tanaka": [
+    "Colleen Hall",
+    "David Clarke DDS",
+    "Janet Maxwell",
+    "Jenny Nicholson",
+    "Juan Snyder",
+    "Larry Sanchez",
+    "Michael Newman",
+    "Patricia Lambert"
+   ],
+   "Lucas Singh": [
+    "Albert Thornton",
+    "Brianna Orr",
+    "Carol Washington",
+    "Cheryl Rice",
+    "Donald Hunt",
+    "Elizabeth Mills",
+    "Jessica Williams",
+    "Karen Smith",
+    "Mark Ruiz",
+    "Rachel Avila",
+    "Whitney Wheeler"
+   ],
+   "Madison Kim": [
+    "Daniel Davis",
+    "David Reed",
+    "Elizabeth Garcia",
+    "Elizabeth Williams",
+    "Jaclyn Fields",
+    "James Mcgee",
+    "Jennifer Lewis",
+    "Michael Ruiz",
+    "Mike Fields",
+    "Nathan Young",
+    "Rose Moore",
+    "Tammy Cochran",
+    "Theresa Stewart",
+    "Timothy Fernandez",
+    "Walter Decker",
+    "William Brown",
+    "Zachary Reyes"
+   ],
+   "Mia Patel": [
+    "Anthony Smith",
+    "Brianna Wolf",
+    "Edward Moreno",
+    "Jenna Rivas",
+    "Jennifer Duke",
+    "John Thompson",
+    "Joshua Mathews",
+    "Kevin Cook",
+    "Lynn Gross",
+    "Michael Gomez",
+    "Molly Wright",
+    "Nathan Wilson",
+    "Steven Nash",
+    "Steven Sanders"
+   ],
+   "Nathan Patel": [
+    "Benjamin Lewis",
+    "Brandon Martin",
+    "David Smith",
+    "Jonathan King",
+    "Joseph Harris",
+    "Lindsey Smith",
+    "Omar Odonnell",
+    "Paul Cunningham DVM"
+   ],
+   "Oliver Nguyen": [
+    "Christopher Mcintosh",
+    "James Chung",
+    "Laura Allen",
+    "Nicole Zavala",
+    "Rebecca Miller",
+    "Willie Flores"
+   ],
+   "Olivia Suzuki": [
+    "Adam Hammond",
+    "Austin Gregory",
+    "Bethany Lee",
+    "Daniel Simon",
+    "David Meza MD",
+    "Dawn Boyd",
+    "Jeffrey White",
+    "Jose Jordan",
+    "Joshua Mccarthy",
+    "Latoya Blair",
+    "Sherry Hunt"
+   ],
+   "Olivia Wang": [
+    "Allen Bowers",
+    "Jon Lopez",
+    "Kevin Lane",
+    "Kimberly Mahoney",
+    "Matthew Bennett",
+    "Michael Scott",
+    "Nancy Baker",
+    "Patrick Flores",
+    "Shannon Hudson"
+   ],
+   "Scarlett Chen": [
+    "Bobby Higgins",
+    "Chad Daniel",
+    "Christopher Murphy",
+    "Denise Rodriguez",
+    "Donna Gilmore",
+    "Erika Black",
+    "Frederick Cook",
+    "Gregory Jackson",
+    "Jacob Mitchell",
+    "Jamie Smith",
+    "John Hoffman",
+    "Jonathan Wilson",
+    "Joshua Greene",
+    "Kelly Thomas",
+    "Kimberly Carter",
+    "Kimberly Rogers",
+    "Kyle Warren DDS",
+    "Mark Wilson",
+    "Matthew White PhD",
+    "Maxwell Castillo",
+    "Michael Morton",
+    "Michael Torres",
+    "Michelle Curry",
+    "Pamela Johnson",
+    "Russell Lee",
+    "Ryan Payne",
+    "Sharon Bullock",
+    "Sheila Collins",
+    "Shirley Hayden",
+    "Teresa Gilbert",
+    "Tyler Arroyo"
+   ],
+   "Sophia Sato": [
+    "Adriana Adams",
+    "Amy Mendez",
+    "Danielle Williams",
+    "David Garcia",
+    "Jerome Gray",
+    "Joshua Stewart",
+    "Kathy Strong",
+    "Lawrence Phillips",
+    "Mark Black",
+    "Michael Miller",
+    "Mrs. Jordan Miller",
+    "Nichole Price",
+    "Seth Williamson",
+    "Summer Mitchell",
+    "Susan Francis",
+    "Terri Nelson",
+    "Thomas Waters",
+    "Timothy Huber",
+    "Timothy Taylor",
+    "Virginia Lane",
+    "Wendy Lang"
+   ],
+   "William Park": [
+    "Anthony Booth",
+    "Anthony Salinas",
+    "Ashley Yu",
+    "Casey Holmes",
+    "Cynthia Mills",
+    "Diana Sanchez",
+    "Haley Carroll",
+    "Jacob Arnold",
+    "Jason Glover",
+    "Jennifer Morales",
+    "Jeremy George",
+    "Jessica Jones",
+    "Joseph Smith",
+    "Kelly Carpenter",
+    "Lindsey Colon",
+    "Logan Barnett",
+    "Matthew Mendoza MD",
+    "Melissa West",
+    "Michael Pitts",
+    "Michele Kramer",
+    "Nicole Patel",
+    "Ronald King",
+    "Shelly Huber",
+    "Timothy Grant",
+    "Timothy Henry",
+    "Veronica Martinez",
+    "William Carey DVM"
+   ],
+   "Zoe Yamamoto": [
+    "Adrian Richards",
+    "Alexandra Reynolds",
+    "Alyssa Jones",
+    "Anthony Sims",
+    "Brandon Young",
+    "Charles Morales",
+    "Christine Castro",
+    "Colleen Morton",
+    "Curtis Mccarthy",
+    "Debra Brown",
+    "Jason Wilson",
+    "Jessica Fisher",
+    "John Rivera",
+    "Jonathan Moore",
+    "Kristin Adams",
+    "Mary Hopkins",
+    "Mary Johnston",
+    "Melissa Grant",
+    "Melissa Spence",
+    "Pamela Perez",
+    "Renee Lucas",
+    "Richard Gordon",
+    "Robert Vasquez",
+    "Samuel Spencer",
+    "Sarah Becker",
+    "Sarah Keller",
+    "Sarah Murray",
+    "Stacey Clark",
+    "Steven Fox",
+    "Susan Cook",
+    "Tina Ramirez",
+    "Veronica Anderson",
+    "Vicki Moon",
+    "Virginia Mccormick",
+    "Wesley Meyer"
+   ]
+  },
+  "Michael Lee": {
+   "Alexander Tanaka": [
+    "Amy Campbell",
+    "Bradley Lyons",
+    "Cindy Kerr",
+    "Corey Gibson",
+    "Luke Brown",
+    "Marc Roberts",
+    "Nicole Chavez",
+    "Rachel Green",
+    "Rachel Smith",
+    "Rebecca Graham",
+    "Richard Barber",
+    "Samuel Hanson",
+    "Stephanie Lewis"
+   ],
+   "Amelia Tanaka": [
+    "Blake Davis",
+    "Brianna Brown PhD",
+    "Carla Burke",
+    "Dawn Brown",
+    "Eric Bowen",
+    "Fred Newman",
+    "Jonathan Fitzgerald",
+    "Kathy Decker DVM",
+    "Tabitha Ayala"
+   ],
+   "Austin Johnson": [
+    "Anthony Clark",
+    "Bonnie Durham",
+    "Christopher Sanchez",
+    "Dawn Whitaker",
+    "Emily Sharp",
+    "Gordon Jones",
+    "Jennifer Martinez",
+    "Luis Bell",
+    "Luke Schultz",
+    "Stacey Lynch",
+    "Tammy Mcneil"
+   ],
+   "Brayden Wong": [
+    "Alyssa Mcpherson",
+    "Carol Hansen",
+    "Carolyn Sullivan",
+    "Elizabeth Brown",
+    "Jacob Schroeder",
+    "Joseph Benson",
+    "Marcia Mendez",
+    "Robert Oneal",
+    "Roy Lynch",
+    "Terri Carr",
+    "Theresa Brown",
+    "Timothy Frederick"
+   ],
+   "Carter Park": [
+    "Alexander Marshall",
+    "Amy Flores",
+    "Andre Adams",
+    "Brandon Frost",
+    "Brandy Shea",
+    "Brian Barrera",
+    "Christina Chavez",
+    "Christopher Moore Jr.",
+    "Christopher Rice",
+    "David Taylor",
+    "Erica Harris",
+    "Gregory Mills",
+    "Jacqueline Edwards",
+    "Jacqueline Roberts",
+    "Jerry Duffy",
+    "Joshua Bradshaw",
+    "Joshua Underwood",
+    "Kevin Randolph",
+    "Lisa Thompson DVM",
+    "Margaret Prince",
+    "Megan Bartlett",
+    "Olivia Nguyen",
+    "Robert Smith",
+    "Sarah Williams",
+    "Shane Schwartz",
+    "Tina Harrington",
+    "Tracey Malone"
+   ],
+   "Dylan Kim": [
+    "Brett Smith",
+    "Elizabeth Lara",
+    "John Bailey",
+    "John Richardson",
+    "Kristin King",
+    "Michael White",
+    "Mrs. Jennifer Stone",
+    "Paul Johnson",
+    "Toni Rodriguez",
+    "Vicki Collins"
+   ],
+   "Elijah Yamaguchi": [
+    "Alexis Campbell",
+    "Amy Calderon",
+    "Amy Vazquez",
+    "Bruce Smith",
+    "Jeffrey Miller",
+    "Mary Esparza",
+    "Matthew Miller",
+    "Melissa Castillo",
+    "Michael Miles",
+    "Monique Graham",
+    "Sharon Smith",
+    "Timothy Butler",
+    "Trevor Villarreal",
+    "Vincent Nguyen"
+   ],
+   "Emily Yamashita": [
+    "Anthony Rocha",
+    "Carl Douglas",
+    "Casey Page",
+    "Cody Nielsen",
+    "Daniel Duncan",
+    "David Martin",
+    "Debbie Johnson",
+    "George Gallagher",
+    "Jacob Mueller",
+    "Jacob Robertson Jr.",
+    "James Ford",
+    "Karen Vasquez",
+    "Kimberly Bryan",
+    "Randy Finley",
+    "Richard Ortiz",
+    "Sarah Gutierrez",
+    "Sean Olson",
+    "Stacy Washington"
+   ],
+   "Ethan Tan": [
+    "Adam Torres",
+    "Andrea Suarez",
+    "Ashley Edwards",
+    "Brandon Goodwin",
+    "Connor Jackson",
+    "Daniel Martinez",
+    "Edwin Wilson",
+    "Jessica Cook",
+    "Kristin Campbell"
+   ],
+   "Jackson Park": [
+    "Catherine Watkins",
+    "Joshua Foster",
+    "Nicole Hicks",
+    "Nicole Jones",
+    "Randy Mullins",
+    "Robert Elliott",
+    "Scott Sutton",
+    "Shelley Watson",
+    "William Melton"
+   ],
+   "Lily Chen": [
+    "Andre Hunter",
+    "Betty Harris",
+    "Catherine Baird",
+    "Courtney Wolf",
+    "David Michael",
+    "David Perez",
+    "David Weaver",
+    "Elizabeth Macias",
+    "Jenna Henry",
+    "Jennifer Hernandez",
+    "Justin Williamson",
+    "Kevin Walsh",
+    "Kimberly Medina",
+    "Paul Hamilton",
+    "Phillip Mccoy",
+    "Renee Martin",
+    "Sara Chavez",
+    "Sara Rodriguez",
+    "Tony Jones",
+    "Victor Rivera",
+    "Virginia Caldwell"
+   ],
+   "Madison Kim": [
+    "Alan Sweeney",
+    "Carolyn Reese",
+    "Charlotte Jacobs",
+    "Elizabeth Collins",
+    "Jerry Rodriguez",
+    "Joel Marsh",
+    "Joseph Padilla",
+    "Kenneth Lara",
+    "Rebecca Thomas",
+    "Terry Young",
+    "Wendy Taylor"
+   ],
+   "Nathan Patel": [
+    "Andrea Peterson",
+    "Anthony Reeves",
+    "Ashley Rush",
+    "Henry Hill",
+    "Janet Jackson",
+    "Jeffrey Parker",
+    "John Robinson",
+    "Laura Farmer",
+    "Laurie Wilson",
+    "Michael Johnson",
+    "Michele Davidson",
+    "Michelle Banks",
+    "Michelle Christensen",
+    "Robert Perez",
+    "Ryan Khan",
+    "Samuel Ramos",
+    "Stephanie Ryan",
+    "Theresa Russell"
+   ],
+   "Noah Patel": [
+    "Alexander Saunders",
+    "Allison Mccall",
+    "Andrea Conley",
+    "Anthony Cook",
+    "Anthony Moss",
+    "Brandy Johnson",
+    "Christopher Obrien",
+    "Dalton Oneal",
+    "Daniel Henderson",
+    "Daniel Murphy",
+    "David Todd",
+    "Desiree Torres",
+    "Heidi Blackwell",
+    "Jake Castro",
+    "John Gonzalez",
+    "John Wells",
+    "Joseph Harper",
+    "Kathryn Vasquez",
+    "Kristi Schultz",
+    "Lindsay Campbell",
+    "Lynn Collins",
+    "Matthew Wolf",
+    "Michael Martin",
+    "Natalie Gonzales",
+    "Nicole Hernandez",
+    "Patrick Lee Jr.",
+    "Paul Preston",
+    "Stephen Lee",
+    "Thomas Blair",
+    "Tina Garza",
+    "Veronica Choi"
+   ],
+   "Wyatt Kim": [
+    "Angela Carlson",
+    "Belinda Fuentes",
+    "Christian Armstrong",
+    "Edward Dalton",
+    "Garrett Parker",
+    "Jacob Reynolds",
+    "Jessica Henderson",
+    "Lauren Simmons",
+    "Lisa Osborne",
+    "Mr. Jeremy Sanchez",
+    "Nicholas Mata",
+    "Ricky Berger",
+    "Stephen Morris",
+    "Tina Roberts",
+    "Wendy Church"
+   ]
+  },
+  "Olivia Tan": {
+   "Aiden Patel": [
+    "Ashley Dunlap",
+    "Christopher Brown",
+    "Christopher Dean",
+    "Emma Wyatt",
+    "Evelyn Stevens",
+    "John Oneill",
+    "Kenneth Ramos",
+    "Kiara Powers",
+    "Kimberly Martinez",
+    "Mark Vasquez",
+    "Matthew Graham",
+    "Shannon Hicks",
+    "Tammy Clark",
+    "Tonya Watts"
+   ],
+   "Ava Wong": [
+    "David Guerra",
+    "Dominique Roberts",
+    "Kerry Austin",
+    "Megan Smith",
+    "Nicholas Wright",
+    "Raymond Mcgee",
+    "Teresa Nolan",
+    "Tommy Davies"
+   ],
+   "Brayden Wong": [
+    "Joseph Brown"
+   ],
+   "Charlotte Suzuki": [
+    "Jessica Sanders",
+    "Kristin Bowman",
+    "Mary Smith",
+    "Nicole Miranda"
+   ],
+   "Dylan Kim": [
+    "Carmen Snow",
+    "Peter Lawrence"
+   ],
+   "Emily Yamashita": [
+    "Joshua Day",
+    "Susan Johnson"
+   ],
+   "Emma Park": [
+    "Janet Shea",
+    "Sarah Bennett"
+   ],
+   "Ethan Nakamura": [
+    "Daniel Ball",
+    "Julie Salinas"
+   ],
+   "Jackson Park": [
+    "Tanner Snyder"
+   ],
+   "Layla Taniguchi": [
+    "Matthew Grimes",
+    "Tiffany Bates"
+   ],
+   "Mason Gupta": [
+    "Christopher Anderson",
+    "Dillon Miller",
+    "Katelyn Horton",
+    "Kathleen Williams",
+    "Nicole Simpson DVM",
+    "Patricia Cross",
+    "Timothy Bailey"
+   ],
+   "Mia Patel": [
+    "Bob Keith",
+    "Erik Williams",
+    "Jamie Burnett",
+    "Jennifer Perry",
+    "Kathleen Mcdonald",
+    "Katrina White",
+    "Maria West",
+    "Michael Allen",
+    "Sean Gay",
+    "Steven Nelson",
+    "Tammy Rojas"
+   ],
+   "Noah Patel": [
+    "Paula Peters"
+   ],
+   "Olivia Suzuki": [
+    "Ann English",
+    "Daniel Martin",
+    "James Barr",
+    "Jonathan Wright",
+    "Karen Martin",
+    "Richard Reyes",
+    "Shelley Hughes",
+    "Shirley Young"
+   ],
+   "Olivia Wang": [
+    "Devon Daniel",
+    "Edward Perez",
+    "Evelyn Petersen",
+    "Jasmine Maxwell",
+    "Jessica Mcbride",
+    "Mary Vasquez",
+    "Matthew Lambert"
+   ],
+   "Sophia Chen": [
+    "Sandra Alvarado"
+   ],
+   "Zoe Yamamoto": [
+    "Holly King",
+    "Sarah Newton"
+   ]
+  },
+  "William Kim": {
+   "Abigail Suzuki": [
+    "Brian Hines",
+    "Cody Peters",
+    "Corey Hernandez",
+    "Gabriel Campos",
+    "Henry Melendez",
+    "Jason Osborn"
+   ],
+   "Alexander Tanaka": [
+    "Adam Schwartz"
+   ],
+   "Austin Johnson": [
+    "Andrea Rasmussen",
+    "Ashley Ferguson",
+    "Bradley Johnson",
+    "Charles Nelson",
+    "Jeremy Little",
+    "Jesse Blevins",
+    "Laura Young",
+    "Matthew Singleton",
+    "Melissa Mcclain MD",
+    "Melissa Nelson",
+    "Mr. Christopher Peterson DDS",
+    "Mr. Nathaniel Smith",
+    "Nicole Harper",
+    "Paula Brooks",
+    "Rodney Jackson",
+    "Samuel Gonzalez",
+    "Xavier Little"
+   ],
+   "Ava Wong": [
+    "Adam Henderson",
+    "Alan Davies",
+    "Alisha Goodwin",
+    "Angelica Williams",
+    "Angie Jackson",
+    "Caleb Allen",
+    "Carmen Young",
+    "Chad Burns",
+    "Christina Bolton",
+    "Christopher Smith",
+    "Cole Carlson",
+    "Colleen Savage",
+    "Daniel Silva",
+    "Erin Kemp",
+    "Frank Kelley",
+    "John Bell",
+    "Jon Moore",
+    "Joshua Christensen",
+    "Karen Alvarado",
+    "Karen Montgomery",
+    "Kayla Lewis",
+    "Kayla Spears",
+    "Kelly Singh",
+    "Kenneth Henderson",
+    "Mason Mitchell",
+    "Matthew Ross",
+    "Megan Brown",
+    "Michelle Smith",
+    "Miranda Lewis",
+    "Mr. Daniel Carter",
+    "Mrs. Kimberly Daniels",
+    "Ms. Rachel Smith DDS",
+    "Pamela Mendoza",
+    "Robin Spencer",
+    "Rose Jackson",
+    "Samantha Swanson",
+    "Samuel Gomez",
+    "Shannon Holmes",
+    "Shannon Reyes",
+    "Thomas Adams",
+    "Tiffany Baldwin",
+    "Yesenia Bowers",
+    "Zachary Ford"
+   ],
+   "Carter Park": [
+    "Susan Hendrix"
+   ],
+   "Charlotte Suzuki": [
+    "Cathy Harris",
+    "Craig Fuller",
+    "Holly Huang",
+    "Jeff Lowery",
+    "Justin Carpenter",
+    "Scott Shaffer",
+    "Virginia Collins"
+   ],
+   "Dylan Kim": [
+    "Brenda Gillespie"
+   ],
+   "Emily Yamashita": [
+    "Brian Pugh",
+    "Matthew Alexander",
+    "Michael Mckee",
+    "Mr. Drew Miller",
+    "Nathan Riley",
+    "Randy May",
+    "Thomas Wiggins"
+   ],
+   "Ethan Tan": [
+    "Brandon Leon",
+    "James Pollard",
+    "Jillian Kim",
+    "Kevin Ramos",
+    "Michael Eaton",
+    "Morgan Floyd",
+    "Rachel Reid",
+    "Robert Rios",
+    "Shawn Rose",
+    "Sheri White",
+    "Stephen Foster"
+   ],
+   "Harper Wong": [
+    "Cody Perez",
+    "Dennis Campbell",
+    "Haley White",
+    "Hannah Miller",
+    "Jason Park",
+    "Jeffrey Byrd",
+    "John Torres",
+    "Joseph Hudson",
+    "Kevin Lee",
+    "Kristen Olson",
+    "Lindsay Ward",
+    "Melinda Allen",
+    "Regina Harper",
+    "Sydney Taylor",
+    "Wendy Anderson"
+   ],
+   "Jackson Park": [
+    "Ashley Hamilton",
+    "Christopher Lang",
+    "Deanna Wright",
+    "Donna Jenkins",
+    "Duane Norman",
+    "Eric Dunn MD",
+    "Erika Nelson",
+    "Ian Hall",
+    "Jacqueline Glover",
+    "James Blackwell",
+    "James Lopez",
+    "James Vargas",
+    "Jennifer James",
+    "John Green",
+    "Joshua Rodriguez",
+    "Keith Hall",
+    "Kristina Gutierrez",
+    "Mark Kaufman Jr.",
+    "Mary Taylor",
+    "Michael Branch",
+    "Mikayla Wright",
+    "Miss Donna Robertson",
+    "Morgan Gomez",
+    "Rhonda Sullivan",
+    "Robert Harris",
+    "Sabrina Osborne",
+    "Stephen Palmer",
+    "Tammy Garcia"
+   ],
+   "Jacob Sato": [
+    "Brian Wall"
+   ],
+   "Lily Chen": [
+    "Jorge Williams"
+   ],
+   "Logan Lee": [
+    "Brendan Thomas",
+    "Marie Vance",
+    "Megan Hernandez",
+    "Rachel Smith MD",
+    "Robert Lopez",
+    "Victoria Tran"
+   ],
+   "Lucas Singh": [
+    "Karen Carr",
+    "Michelle Moore",
+    "Stephanie Johnson"
+   ],
+   "Mia Patel": [
+    "Christopher Meyers",
+    "Frank Garza",
+    "Jackson Brown",
+    "Kyle Merritt",
+    "Marie Acosta",
+    "Mary Huff",
+    "Richard Sullivan",
+    "Taylor Frederick",
+    "Timothy Green"
+   ],
+   "Olivia Wang": [
+    "Sarah Hendricks"
+   ],
+   "Sophia Chen": [
+    "Amy Burke"
+   ],
+   "Wyatt Kim": [
+    "Christopher Harris",
+    "Diana Solomon",
+    "Gregory Morales",
+    "Rickey Herrera"
+   ],
+   "Zoe Yamamoto": [
+    "Belinda Landry",
+    "Brandy Odonnell",
+    "Bruce Banks",
+    "Christina Hines MD",
+    "Dylan Mercer",
+    "Gilbert Johns",
+    "James Potter",
+    "Janice Cole",
+    "Janice Santiago",
+    "Jared Scott",
+    "Jennifer May",
+    "John Gordon",
+    "Jose Pruitt",
+    "Julie Williams",
+    "Kimberly Oliver",
+    "Kimberly Smith",
+    "Laura Gonzales",
+    "Lisa Brennan",
+    "Mark Cook",
+    "Mark Hickman",
+    "Timothy Scott"
+   ]
+  }
+ },
+ "typical_price_median": 979.0,
+ "rt_cap_min": 3047.220000000001,
+ "price_cap": 62998.55,
+ "lift_deciles": [
+  {
+   "decile": 1,
+   "low_csat": 770,
+   "contacts": 1719,
+   "rate": 0.4479,
+   "cum_capture": 0.2555,
+   "lift": 2.5536
+  },
+  {
+   "decile": 2,
+   "low_csat": 497,
+   "contacts": 1718,
+   "rate": 0.2893,
+   "cum_capture": 0.4204,
+   "lift": 1.6492
+  },
+  {
+   "decile": 3,
+   "low_csat": 381,
+   "contacts": 1718,
+   "rate": 0.2218,
+   "cum_capture": 0.5468,
+   "lift": 1.2642
+  },
+  {
+   "decile": 4,
+   "low_csat": 351,
+   "contacts": 1718,
+   "rate": 0.2043,
+   "cum_capture": 0.6632,
+   "lift": 1.1647
+  },
+  {
+   "decile": 5,
+   "low_csat": 275,
+   "contacts": 1718,
+   "rate": 0.1601,
+   "cum_capture": 0.7545,
+   "lift": 0.9125
+  },
+  {
+   "decile": 6,
+   "low_csat": 232,
+   "contacts": 1718,
+   "rate": 0.135,
+   "cum_capture": 0.8315,
+   "lift": 0.7698
+  },
+  {
+   "decile": 7,
+   "low_csat": 185,
+   "contacts": 1718,
+   "rate": 0.1077,
+   "cum_capture": 0.8928,
+   "lift": 0.6139
+  },
+  {
+   "decile": 8,
+   "low_csat": 138,
+   "contacts": 1718,
+   "rate": 0.0803,
+   "cum_capture": 0.9386,
+   "lift": 0.4579
+  },
+  {
+   "decile": 9,
+   "low_csat": 118,
+   "contacts": 1718,
+   "rate": 0.0687,
+   "cum_capture": 0.9778,
+   "lift": 0.3916
+  },
+  {
+   "decile": 10,
+   "low_csat": 67,
+   "contacts": 1719,
+   "rate": 0.039,
+   "cum_capture": 1.0,
+   "lift": 0.2222
+  }
+ ],
+ "importance": [
+  {
+   "feature": "log_response_time",
+   "importance": 0.09169,
+   "std": 0.00441
+  },
+  {
+   "feature": "Sub-category",
+   "importance": 0.04946,
+   "std": 0.00594
+  },
+  {
+   "feature": "Agent_name",
+   "importance": 0.04393,
+   "std": 0.00607
+  },
+  {
+   "feature": "log_item_price",
+   "importance": 0.0153,
+   "std": 0.00172
+  },
+  {
+   "feature": "days_since_order",
+   "importance": 0.00386,
+   "std": 0.00099
+  },
+  {
+   "feature": "Supervisor",
+   "importance": 0.0026,
+   "std": 0.00031
+  },
+  {
+   "feature": "Manager",
+   "importance": 0.00236,
+   "std": 0.00092
+  },
+  {
+   "feature": "category",
+   "importance": 0.00234,
+   "std": 0.00077
+  },
+  {
+   "feature": "Agent Shift",
+   "importance": 0.00074,
+   "std": 0.00082
+  },
+  {
+   "feature": "has_order_id",
+   "importance": 0.00022,
+   "std": 0.00018
+  },
+  {
+   "feature": "Tenure Bucket",
+   "importance": 7e-05,
+   "std": 0.0002
+  },
+  {
+   "feature": "report_hour",
+   "importance": 6e-05,
+   "std": 0.00118
+  }
+ ],
+ "eda": {
+  "channel": {
+   "Email": {
+    "rate": 0.26529937148527954,
+    "n": 3023
+   },
+   "Inbound": {
+    "rate": 0.1730063690528602,
+    "n": 68142
+   },
+   "Outcall": {
+    "rate": 0.16822683489350157,
+    "n": 14742
+   }
+  },
+  "category": {
+   "Cancellation": {
+    "rate": 0.24095840867992765,
+    "n": 2212
+   },
+   "Product Queries": {
+    "rate": 0.23104008667388948,
+    "n": 3692
+   },
+   "Order Related": {
+    "rate": 0.21443032522076244,
+    "n": 23215
+   },
+   "Feedback": {
+    "rate": 0.2013949433304272,
+    "n": 2294
+   },
+   "Refund Related": {
+    "rate": 0.1767032967032967,
+    "n": 4550
+   },
+   "Offers & Cashback": {
+    "rate": 0.17083333333333334,
+    "n": 480
+   },
+   "Shopzilla Related": {
+    "rate": 0.1601002865329513,
+    "n": 2792
+   },
+   "Returns": {
+    "rate": 0.1475610585754133,
+    "n": 44097
+   },
+   "Payments related": {
+    "rate": 0.1469703480876665,
+    "n": 2327
+   }
+  },
+  "tenure": {
+   "On Job Training": {
+    "rate": 0.19978059005602788,
+    "n": 25523
+   },
+   "0-30": {
+    "rate": 0.17140837603816927,
+    "n": 11318
+   },
+   "31-60": {
+    "rate": 0.16253750535790829,
+    "n": 11665
+   },
+   "61-90": {
+    "rate": 0.14968105622311229,
+    "n": 6741
+   },
+   ">90": {
+    "rate": 0.1672211350293542,
+    "n": 30660
+   }
+  },
+  "shift": {
+   "Morning": {
+    "rate": 0.18869791918119055,
+    "n": 41426
+   },
+   "Night": {
+    "rate": 0.1717325227963526,
+    "n": 1316
+   },
+   "Evening": {
+    "rate": 0.16661222793004127,
+    "n": 33677
+   },
+   "Afternoon": {
+    "rate": 0.16232876712328767,
+    "n": 5840
+   },
+   "Split": {
+    "rate": 0.12856359649122806,
+    "n": 3648
+   }
+  },
+  "response_time": {
+   "0-5 min": {
+    "rate": 0.11142123203082548,
+    "n": 40486
+   },
+   "5-30 min": {
+    "rate": 0.18840506329113924,
+    "n": 19750
+   },
+   "30-60 min": {
+    "rate": 0.25,
+    "n": 4484
+   },
+   "1-4 h": {
+    "rate": 0.25679145830517636,
+    "n": 7399
+   },
+   ">4 h": {
+    "rate": 0.31894934333958724,
+    "n": 10660
+   }
+  },
+  "product": {
+   "Furniture": {
+    "rate": 0.33970276008492567,
+    "n": 471
+   },
+   "Mobile": {
+    "rate": 0.33447098976109213,
+    "n": 1758
+   },
+   "Home Appliences": {
+    "rate": 0.3169230769230769,
+    "n": 1300
+   },
+   "Home": {
+    "rate": 0.24849397590361447,
+    "n": 1328
+   },
+   "Electronics": {
+    "rate": 0.23459413514662134,
+    "n": 4706
+   },
+   "Books & General merchandise": {
+    "rate": 0.23262112548901595,
+    "n": 3323
+   },
+   "LifeStyle": {
+    "rate": 0.2083535696940262,
+    "n": 4118
+   },
+   "Affiliates": {
+    "rate": 0.1746987951807229,
+    "n": 166
+   },
+   "No order details": {
+    "rate": 0.15726739532243744,
+    "n": 68711
+   }
+  },
+  "csat_dist": {
+   "1": 0.1307,
+   "2": 0.0149,
+   "3": 0.0298,
+   "4": 0.1306,
+   "5": 0.694
+  }
+ }
+}
