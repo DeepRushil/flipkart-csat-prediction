@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import os
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+# Tried in order if the chosen model has been retired or is unavailable to this key (model names change over time).
+FALLBACKS = ["gemini-3.5-flash", "gemini-3.1-flash-lite"]
 SYSTEM = ("You are a support-operations analyst helping a Flipkart customer-support team. Use only the facts you are given. "
           "If the facts do not cover a question, say so. Be concrete, brief and warm. Never invent statistics.")
 
@@ -28,8 +30,13 @@ def resolve_model(secrets) -> str:
         return os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
 
 
+def _unavailable(msg: str) -> bool:
+    low = msg.lower()
+    return "404" in low or "not_found" in low or "not found" in low or "no longer available" in low
+
+
 def generate(prompt: str, key: str, model: str = DEFAULT_MODEL) -> tuple[str, str | None]:
-    """Return (text, error). Exactly one of them is non-empty."""
+    """Return (text, error). Exactly one of them is non-empty. Falls back to another model if the first is retired."""
     if not key:
         return "", "No Gemini API key configured."
     try:
@@ -37,18 +44,24 @@ def generate(prompt: str, key: str, model: str = DEFAULT_MODEL) -> tuple[str, st
         from google.genai import types
     except ImportError:
         return "", "The google-genai package is not installed."
-    try:
-        client = genai.Client(api_key=key)
-        resp = client.models.generate_content(
-            model=model, contents=prompt,
-            config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0.4, max_output_tokens=900))
-        text = (resp.text or "").strip()
-        return (text, None) if text else ("", "Gemini returned an empty answer. Try rephrasing.")
-    except Exception as exc:
-        msg = str(exc).replace(key, "***")
-        low = msg.lower()
-        if "api key" in low or "permission" in low or "401" in low or "403" in low:
-            return "", "Gemini rejected the key. Check that it is valid and has the Gemini API enabled."
-        if "429" in low or "quota" in low or "rate" in low:
-            return "", "Gemini rate limit reached. Wait a minute and try again."
-        return "", f"Gemini request failed: {msg[:200]}"
+    last = ""
+    for name in [model] + [m for m in FALLBACKS if m != model]:
+        try:
+            client = genai.Client(api_key=key)
+            resp = client.models.generate_content(
+                model=name, contents=prompt,
+                config=types.GenerateContentConfig(system_instruction=SYSTEM, max_output_tokens=2048))
+            text = (resp.text or "").strip()
+            return (text, None) if text else ("", "Gemini returned an empty answer. Try rephrasing.")
+        except Exception as exc:
+            msg = str(exc).replace(key, "***")
+            low = msg.lower()
+            if _unavailable(msg):
+                last = msg
+                continue                                   # try the next model
+            if "api key" in low or "permission" in low or "401" in low or "403" in low:
+                return "", "Gemini rejected the key. Check that it is valid and has the Gemini API enabled."
+            if "429" in low or "quota" in low or "rate" in low:
+                return "", "Gemini rate limit reached. Wait a minute and try again."
+            return "", f"Gemini request failed: {msg[:200]}"
+    return "", f"No available Gemini model worked. Set GEMINI_MODEL in secrets. Last error: {last[:160]}"
