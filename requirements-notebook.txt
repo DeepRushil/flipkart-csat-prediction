@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+scikit-learn==1.9.1
+xgboost
+lightgbm==4.7.0
+imbalanced-learn
+shap
+vaderSentiment
+joblib
