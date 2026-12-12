@@ -44,8 +44,8 @@ Classification capstone: understand what drives customer satisfaction in Flipkar
 ├── data/Customer_support_data.csv
 ├── tests/                           # pytest unit tests
 ├── .streamlit/config.toml           # theme and server settings
-├── .streamlit/secrets.toml.example  # template for your Gemini key (the real file is git-ignored)
-├── scripts/set_linkedin.py          # sets your LinkedIn URL everywhere
+├── .streamlit/secrets.toml.example  # template for the Gemini key (the real file is git-ignored)
+├── assets/                          # logo and README figures
 ├── requirements.txt                 # app dependencies, pinned to the training versions
 ├── requirements-notebook.txt / requirements-dev.txt
 └── VIDEO_SCRIPT.md                  # talking points for the explanation video
@@ -60,10 +60,11 @@ streamlit run app.py          # use: python -m streamlit run app.py   if the com
 ```
 
 ### Gemini key (never commit it)
+The key lives only on the server. Visitors never enter or see one.
 * **Local:** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste your key. The file is git-ignored.
-* **Streamlit Cloud:** *App settings -> Secrets* and paste `GEMINI_API_KEY = "..."`.
-* No key configured? Visitors can paste their own in the app; it stays in their browser session only.
-* The app limits each session to 12 AI requests so a public demo cannot drain your quota.
+* **Streamlit Cloud:** *App settings -> Secrets*, then add `GEMINI_API_KEY = "..."`.
+* No key configured? The AI tab shows a friendly "switched off" note and the rest of the app works normally.
+* Each browser session is limited to 12 AI requests so a public demo cannot drain the quota. If a key is ever exposed, delete it in Google AI Studio and create a new one.
 
 ### Tests
 ```bash
@@ -75,6 +76,6 @@ pytest -q
 Push to GitHub, open [share.streamlit.io](https://share.streamlit.io), choose this repo and `app.py`, add the secret above.
 
 ## Author
-Built by **Rushil** - [LinkedIn](https://www.linkedin.com/in/REPLACE-WITH-YOUR-HANDLE) · [GitHub](https://github.com/DeepRushil)
+Built by **Rushil** - [LinkedIn](https://www.linkedin.com/in/deeprushil/) · [GitHub](https://github.com/DeepRushil)
 
-Independent portfolio project using a public Flipkart customer-support dataset. Not affiliated with or endorsed by Flipkart. Released under the MIT licence.
+> **Disclaimer.** This is a capstone project built for learning and portfolio purposes. It uses a historical, publicly shared customer-support dataset (28 Jul - 31 Aug 2023) and is **not real, live or current Flipkart data**. The project is independent and not affiliated with, sponsored or endorsed by Flipkart. The Flipkart name and logo are trademarks of their respective owner and are used only for identification. Code released under the MIT licence.
