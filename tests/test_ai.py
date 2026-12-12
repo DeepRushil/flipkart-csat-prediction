@@ -5,13 +5,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import ai  # noqa: E402
 
 
-def test_key_resolution_order(monkeypatch):
+def test_key_comes_from_server_only(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    assert ai.resolve_key({}, "")[1] == "none"
-    assert ai.resolve_key({}, " abc ") == ("abc", "session")
+    assert ai.resolve_key({}) == ("", "none")
     monkeypatch.setenv("GEMINI_API_KEY", "envkey")
-    assert ai.resolve_key({}, "abc") == ("envkey", "environment")
-    assert ai.resolve_key({"GEMINI_API_KEY": "sec"}, "abc") == ("sec", "secrets")
+    assert ai.resolve_key({}) == ("envkey", "environment")
+    assert ai.resolve_key({"GEMINI_API_KEY": "sec"}) == ("sec", "secrets")
 
 
 def test_generate_without_key_fails_gracefully():

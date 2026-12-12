@@ -8,8 +8,8 @@ SYSTEM = ("You are a support-operations analyst helping a Flipkart customer-supp
           "If the facts do not cover a question, say so. Be concrete, brief and warm. Never invent statistics.")
 
 
-def resolve_key(secrets, user_key: str = "") -> tuple[str, str]:
-    """Return (key, source). Order: Streamlit secrets -> environment -> key typed in this session."""
+def resolve_key(secrets) -> tuple[str, str]:
+    """Return (key, source). The key comes only from the server: Streamlit secrets first, then the environment."""
     try:
         k = secrets.get("GEMINI_API_KEY", "")
         if k:
@@ -18,7 +18,7 @@ def resolve_key(secrets, user_key: str = "") -> tuple[str, str]:
         pass
     if os.environ.get("GEMINI_API_KEY"):
         return os.environ["GEMINI_API_KEY"], "environment"
-    return (user_key.strip(), "session") if user_key.strip() else ("", "none")
+    return "", "none"
 
 
 def resolve_model(secrets) -> str:

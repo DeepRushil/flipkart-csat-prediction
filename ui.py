@@ -33,6 +33,8 @@ h3 {{ font-size: 1.25rem !important; margin-top: .4rem; }}
 .footer {{ border-top: 1px solid {LINE}; margin-top: 3rem; padding-top: 1rem; color: {MUTED}; font-size: .85rem; }}
 .footer a {{ color: {INK}; text-decoration: none; border-bottom: 1px solid {BLUE}; }}
 .footer a:hover {{ color: {BLUE}; }}
+.disclaimer {{ margin-top: .7rem; padding: .7rem .9rem; background: #EFECE3; border-radius: 8px; font-size: .8rem; line-height: 1.5; }}
+[data-testid="stImage"] img {{ border-radius: 12px; }}
 .stTabs [data-baseweb="tab-list"] {{ gap: 1.4rem; border-bottom: 1px solid {LINE}; }}
 .stTabs [data-baseweb="tab"] {{ padding: .5rem 0; font-weight: 500; }}
 div[data-testid="stButton"] button {{ border-radius: 8px; border: 1px solid {LINE}; background: #fff; font-weight: 500; }}
@@ -63,9 +65,11 @@ def footer(name: str, linkedin: str, github: str):
     st.markdown(
         f"<div class='footer'>Designed and built by <b>{name}</b> &middot; "
         f"<a href='{linkedin}' target='_blank' rel='noopener noreferrer'>LinkedIn</a> &middot; "
-        f"<a href='{github}' target='_blank' rel='noopener noreferrer'>Source code</a><br>"
-        "Independent portfolio project using a public Flipkart customer-support dataset (28 Jul - 31 Aug 2023). "
-        "Not affiliated with or endorsed by Flipkart. Scores rank risk; they do not guarantee any single outcome.</div>",
+        f"<a href='{github}' target='_blank' rel='noopener noreferrer'>Source code</a>"
+        "<div class='disclaimer'><b>Disclaimer.</b> This is a capstone project built for learning and portfolio purposes. "
+        "It uses a historical, publicly shared customer-support dataset (28 Jul - 31 Aug 2023); it is <b>not real, live or current Flipkart data</b>, "
+        "and the predictions describe that dataset only. This project is independent and is not affiliated with, sponsored or endorsed by Flipkart. "
+        "The Flipkart name and logo are trademarks of their respective owner and are used here only for identification.</div></div>",
         unsafe_allow_html=True)
 
 
