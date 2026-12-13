@@ -1,0 +1,78 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "log_response_time",
+      "log_item_price",
+      "days_since_order",
+      "report_hour",
+      "report_dow",
+      "rt_invalid",
+      "has_order_id",
+      "channel_name",
+      "category",
+      "Sub-category",
+      "Product_category",
+      "Tenure Bucket",
+      "Agent Shift",
+      "Agent_name",
+      "Supervisor",
+      "Manager"
+    ],
+    "data": [
+      [
+        6.398594934535208,
+        8.160803920954665,
+        5.0,
+        11,
+        2,
+        0,
+        1,
+        "Email",
+        "Cancellation",
+        "Not Needed",
+        "Mobile",
+        "On Job Training",
+        "Morning",
+        "Amanda Benjamin",
+        "Amelia Tanaka",
+        "Emily Chen"
+      ],
+      [
+        6.398594934535208,
+        8.160803920954665,
+        5.0,
+        11,
+        2,
+        0,
+        1,
+        "Email",
+        "Cancellation",
+        "Not Needed",
+        "Mobile",
+        "On Job Training",
+        "Morning",
+        "Amanda Benjamin",
+        "Amelia Tanaka",
+        "Emily Chen"
+      ],
+      [
+        6.398594934535208,
+        8.160803920954665,
+        5.0,
+        11,
+        2,
+        0,
+        1,
+        "Email",
+        "Cancellation",
+        "Not Needed",
+        "Mobile",
+        "On Job Training",
+        "Morning",
+        "Amanda Benjamin",
+        "Amelia Tanaka",
+        "Emily Chen"
+      ]
+    ]
+  }
+}

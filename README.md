@@ -1,81 +1,188 @@
-# 📦 Flipkart Customer Service Satisfaction (CSAT) Prediction
+<div align="center">
 
-Classification capstone: understand what drives customer satisfaction in Flipkart support interactions and **predict which contacts will end with a low CSAT score (1-3)** so they can be prioritised for service recovery.
+<img src="assets/flipkart-logo.png" alt="Flipkart" width="96">
+
+# Flipkart Customer Satisfaction Predictor
+
+**Predicting which customer-support contacts will end with an unhappy customer, and what to do about it.**
+
+[![Live app](https://img.shields.io/badge/Live%20app-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://flipkart-csat-gemini.streamlit.app/)
+[![Notebook](https://img.shields.io/badge/Notebook-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/15MV347K4dOw7BwSNdDjBc_nGCdIGyPkZ?usp=sharing)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Model](https://img.shields.io/badge/Model-LightGBM-2874F0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[**Open the live app**](https://flipkart-csat-gemini.streamlit.app/) · [**Read the notebook**](https://colab.research.google.com/drive/15MV347K4dOw7BwSNdDjBc_nGCdIGyPkZ?usp=sharing)
+
+</div>
+
+---
+
+## Overview
+
+After a support interaction, Flipkart asks the customer to rate it from 1 to 5 (the **CSAT score**). The rating only arrives *after* the experience has already gone well or badly. This project looks for the patterns behind low ratings and builds a model that estimates, for each support contact, **how likely the customer is to rate it 1-3**, so a team can step in while there is still time to fix it.
+
+The work has three parts:
+
+1. **Exploratory analysis** of 85,907 support contacts: what separates happy customers from unhappy ones.
+2. **A classification model** (LightGBM) that scores the risk of a low rating, built without data leakage and evaluated with imbalance in mind.
+3. **An interactive web app** where you describe a contact, get its risk score, see what would lower it, and ask an AI assistant questions about the findings.
 
 | | |
 |---|---|
-| **Data** | 85,907 support interactions, 20 columns (28 Jul - 31 Aug 2023) |
-| **Target** | `low_csat` = CSAT score ≤ 3 (17.5 % of rows → imbalance ≈ 4.7 : 1) |
-| **Best model** | LightGBM (tuned) · ROC-AUC 0.72 · PR-AUC 0.38 (no-skill 0.175) · recall 0.585 · precision 0.307 · F1 0.40 |
-| **Business lift** | Riskiest 10 % of contacts have a 44.8 % dissatisfaction rate (2.6x average); reviewing the top 30 % reaches 55 % of unhappy customers |
-| **App** | Streamlit "CSAT Risk Desk": live risk score, what-if levers, insights, model report, Gemini briefing |
+| **Data** | 85,907 support interactions, 20 columns, 28 Jul - 31 Aug 2023 |
+| **Target** | Low CSAT = rating of 1-3 (17.5% of contacts; satisfied outnumber unhappy about 4.7 to 1) |
+| **Final model** | LightGBM, tuned with randomized search |
+| **Test performance** | ROC-AUC 0.72 · PR-AUC 0.38 (random guessing: 0.18) · recall 0.59 · precision 0.31 |
+| **Business value** | The riskiest 10% of contacts are unhappy 44.8% of the time (2.6x the average); reviewing the top 30% reaches 55% of all unhappy customers |
+
+---
 
 ## Key findings
-* **Response time is the #1 driver:** low-CSAT rate is 11.1 % when answered within 5 min vs 31.9 % after 4 h (Mann-Whitney p < 0.001).
-* **Email is worst** (26.5 % vs ~17 %), especially for Cancellation (39 %) and Product Queries (40 %).
-* **On-Job-Training agents** handle ~30 % of contacts and have 20.0 % vs 16.5 % low CSAT (z = 12.2).
-* High-ticket categories (Furniture, Mobile, Home Appliances) and the top price quartile are the least satisfied.
-* Agent performance varies widely (94 agents above 30 %, 110 below 8 %).
-* `connected_handling_time` is 99.7 % empty, so the "optimal handling time" question cannot be answered from this data.
 
-![Response time](assets/response_time.png)
-![Lift](assets/lift_gain.png)
+**1. Speed is the biggest lever.** The longer a customer waits for the first reply, the more likely they are to leave unhappy.
 
-## Methodology (matches the project architecture)
-1. **EDA**: 23 charts following UBM (univariate, bivariate, multivariate) + 3 hypothesis tests.
-2. **Clean-up**: structural missingness → flags; impossible negative response times fixed; winsorising + log transform.
-3. **Feature engineering**: response time, hour/weekday, days since order, order flags; VIF multicollinearity check (dropped `has_order_details`, VIF 15.9).
-4. **Pre-processing**: median imputation, scaling, one-hot (low cardinality) and cross-fitted target encoding (agent / supervisor / manager), all **inside the sklearn Pipeline** to prevent leakage.
-5. **Imbalance**: compared none / class weights / SMOTE / under-sampling; used class weights + out-of-fold threshold tuning.
-6. **Models**: Logistic Regression, Random Forest, XGBoost, LightGBM; `RandomizedSearchCV` on PR-AUC; model chosen by training-fold CV (not the test set).
-7. **Explainability**: permutation importance + SHAP; lift / gain analysis.
-8. **Leakage control**: customer remarks and survey date exist only after the survey, so they are used in EDA only.
+| First reply within | 5 min | 5-30 min | 30-60 min | 1-4 h | over 4 h |
+|---|---|---|---|---|---|
+| **Rated 1-3** | 11.1% | 18.8% | 25.0% | 25.7% | **31.9%** |
 
-> Honest note: ROC-AUC ≈ 0.72 is moderate. CSAT also depends on things not in the data (actual resolution, delivery status). The model is a **risk-ranking tool**, and all four algorithms score within 0.02 PR-AUC of each other.
+**2. Email is the weakest channel**, especially for cancellations and product questions (39-40% rated low on email versus 20-25% on the phone).
 
-## Repository layout
-```
-├── Flipkart_CSAT_Prediction.ipynb   # full notebook (EDA -> model -> explainability), executed with outputs
-├── app.py                           # Streamlit UI (CSAT Risk Desk)
-├── core.py                          # model loading, features, what-if levers (no Streamlit, unit-tested)
-├── ai.py                            # defensive Gemini wrapper (key never logged or stored)
-├── ui.py                            # CSS, Plotly figures, components
-├── model/                           # trained pipeline + metadata (created by the notebook)
-├── data/Customer_support_data.csv
-├── tests/                           # pytest unit tests
-├── .streamlit/config.toml           # theme and server settings
-├── .streamlit/secrets.toml.example  # template for the Gemini key (the real file is git-ignored)
-├── assets/                          # logo and README figures
-├── requirements.txt                 # app dependencies, pinned to the training versions
-├── requirements-notebook.txt / requirements-dev.txt
-└── VIDEO_SCRIPT.md                  # talking points for the explanation video
-```
+**3. Trainees carry the highest dissatisfaction.** Agents on job training handle about 30% of all contacts and are rated low 20.0% of the time versus 16.5% for everyone else.
+
+**4. Some products and issues are much riskier.** Furniture (34%), mobiles (33%) and home appliances (32%) rate lowest. Technician visits (36%) and seller-cancelled orders (35%) are the worst sub-categories, while returns, the largest queue at 51% of contacts, is one of the healthiest.
+
+**5. Agent performance varies widely.** Among agents with at least 30 contacts, 94 are rated low more than 30% of the time and 110 less than 8%, so coaching the outliers has real upside.
+
+**6. Handling time could not be analysed.** It was recorded for only 0.3% of contacts, which is itself a recommendation: start capturing it.
+
+<p align="center">
+  <img src="assets/response_time.png" alt="Low-CSAT rate by response time" width="48%">
+  <img src="assets/feature_importance.png" alt="What drives the model's predictions" width="48%">
+</p>
+
+---
+
+## The model
+
+### Approach
+
+| Stage | What was done |
+|---|---|
+| **Framing** | Low CSAT (1-3) versus satisfied (4-5). Scores 2 and 3 are only 4.5% of the data, so predicting all five scores would not be meaningful. |
+| **Cleaning** | Parsed two timestamp formats, fixed 3,128 impossible negative response times, capped extreme values, and applied log transforms to skewed columns. |
+| **Missing data** | Order-related columns are empty together because many contacts are not about an order, so they became indicator flags rather than guessed values. A column that was 99.7% empty was dropped. |
+| **Features** | Response time, hour and weekday, days since order, order flags, channel, category, sub-category, product, agent tenure and shift. Agent, supervisor and manager were encoded with cross-fitted target encoding. |
+| **No data leakage** | Customer remarks and the survey date only exist after the customer has rated, so they were used for analysis only. All preprocessing sits inside the model pipeline so validation data never influences training. |
+| **Imbalance** | Class weights were compared against SMOTE and under-sampling. All three fixed the problem (recall jumped from 7% to about 63%); class weights were chosen as the simplest. The decision threshold was tuned on out-of-fold predictions. |
+| **Models** | Logistic Regression, Random Forest, XGBoost and LightGBM, each tuned with 3-fold randomized search on PR-AUC. |
+| **Selection** | The final model was chosen on cross-validated training performance, not on the test set. |
+| **Explainability** | Permutation importance and SHAP values. |
+
+### Results on the held-out test set
+
+| Model | Precision | Recall | F1 | ROC-AUC | PR-AUC |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.317 | 0.545 | 0.401 | 0.714 | 0.361 |
+| Random Forest | 0.306 | 0.591 | 0.403 | 0.715 | 0.368 |
+| XGBoost | 0.319 | 0.554 | 0.405 | 0.720 | 0.377 |
+| **LightGBM (final)** | 0.307 | 0.585 | 0.402 | **0.720** | **0.379** |
+
+Accuracy is deliberately not used: a model that always predicts "satisfied" would already be 82.5% accurate while catching no unhappy customers. Instead the focus is on **recall** (how many unhappy customers are caught), **precision** (how many flags are right) and **PR-AUC** (ranking quality for the minority class).
+
+<p align="center">
+  <img src="assets/lift_gain.png" alt="Lift and cumulative gain" width="85%">
+</p>
+
+> **A note on expectations.** A ROC-AUC of 0.72 is moderate. Satisfaction also depends on things the data does not contain, such as whether the problem was actually resolved. The score is best used to **prioritise attention**, not to judge any single customer. All four algorithms scored within 0.02 PR-AUC of each other, so the features matter far more than the choice of model.
+
+---
 
 ## The app
-Four tabs: **Risk check** (live score, what-would-lower-it levers, next steps), **What drives satisfaction** (editorial charts), **How far to trust it** (plain-English metrics, importance, lift, limits) and **Ask Gemini** (briefing + Q&A on the findings).
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py          # use: python -m streamlit run app.py   if the command is not found
+**[flipkart-csat-gemini.streamlit.app](https://flipkart-csat-gemini.streamlit.app/)**
+
+| Tab | What it does |
+|---|---|
+| **Risk check** | Describe a support contact in the sidebar and see its risk score update instantly, how it compares with an average contact, what historical groups like it have experienced, and what would lower the risk (for example, replying within 5 minutes or moving an email case to a phone call). Three preset scenarios let you try it quickly. |
+| **What drives satisfaction** | Charts showing the low-rating rate by response time, channel, category, product, tenure and shift. |
+| **How far to trust it** | Plain-English metrics, feature importance, the lift chart and the model's limitations. |
+| **Ask Gemini** | An AI assistant (Google Gemini) that writes a short briefing for the selected contact and answers questions about the project, the data and the findings. |
+
+---
+
+## Tech stack
+
+**Analysis and modelling:** Python, pandas, NumPy, scikit-learn, LightGBM, XGBoost, imbalanced-learn, SHAP, SciPy, Matplotlib, Seaborn
+**App:** Streamlit, Plotly, Google Gemini API
+**Workflow:** Google Colab, Git and GitHub, Streamlit Community Cloud, pytest
+
+---
+
+## Repository structure
+
+```
+flipkart-csat-prediction/
+├── Flipkart_CSAT_Prediction.ipynb   # Full analysis: EDA, hypothesis tests, modelling, explainability
+├── app.py                           # Streamlit app (interface and layout)
+├── core.py                          # Model loading, feature building and what-if logic
+├── ai.py                            # Gemini integration
+├── ui.py                            # Styling and charts
+├── model/
+│   ├── csat_model.joblib            # Trained LightGBM pipeline
+│   └── model_meta.json              # Threshold, options, metrics and dashboard data
+├── data/
+│   └── Customer_support_data.csv    # Dataset
+├── tests/                           # Unit tests
+├── assets/                          # Logo and figures
+├── .streamlit/config.toml           # App theme
+├── requirements.txt                 # App dependencies
+├── requirements-notebook.txt        # Notebook dependencies
+├── requirements-dev.txt             # Test dependencies
+└── LICENSE
 ```
 
-### Gemini key (never commit it)
-The key lives only on the server. Visitors never enter or see one.
-* **Local:** copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste your key. The file is git-ignored.
-* **Streamlit Cloud:** *App settings -> Secrets*, then add `GEMINI_API_KEY = "..."`.
-* No key configured? The AI tab shows a friendly "switched off" note and the rest of the app works normally.
-* Each browser session is limited to 12 AI requests so a public demo cannot drain the quota. If a key is ever exposed, delete it in Google AI Studio and create a new one.
+---
 
-### Tests
+## Run it yourself
+
+**The notebook.** Open it in [Google Colab](https://colab.research.google.com/drive/15MV347K4dOw7BwSNdDjBc_nGCdIGyPkZ?usp=sharing), upload `Customer_support_data.csv` when prompted and choose *Runtime, Run all*. It takes a few minutes and regenerates the model files.
+
+**The app locally.**
+
+```bash
+git clone https://github.com/DeepRushil/flipkart-csat-prediction.git
+cd flipkart-csat-prediction
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+**The tests.**
+
 ```bash
 pip install -r requirements-dev.txt
 pytest -q
 ```
 
-## Deploy
-Push to GitHub, open [share.streamlit.io](https://share.streamlit.io), choose this repo and `app.py`, add the secret above.
+---
+
+## Limitations and next steps
+
+- The data covers a single month, so seasonality and long-term trends are unknown.
+- The model cannot see whether an issue was actually resolved or what happened with delivery, which limits how accurate any model can be here.
+- Customer remarks were excluded to avoid leakage. A separate text-based model could flag unhappy customers from their messages once a rating is not yet available.
+- With more months of data, the next step would be a time-based validation and probability calibration.
+
+---
 
 ## Author
-Built by **Deep Rushil** - [LinkedIn](https://www.linkedin.com/in/deeprushil/) · [GitHub](https://github.com/DeepRushil)
 
-> **Disclaimer.** This is a capstone project built for learning and portfolio purposes. It uses a historical, publicly shared customer-support dataset (28 Jul - 31 Aug 2023) and is **not real, live or current Flipkart data**. The project is independent and not affiliated with, sponsored or endorsed by Flipkart. The Flipkart name and logo are trademarks of their respective owner and are used only for identification. Code released under the MIT licence.
+**Deep Rushil**
+
+[LinkedIn](https://www.linkedin.com/in/deeprushil/) · [GitHub](https://github.com/DeepRushil)
+
+---
+
+> **Disclaimer.** This is a capstone project built for learning and portfolio purposes. It uses a historical, publicly shared customer-support dataset (28 Jul - 31 Aug 2023) and is **not real, live or current Flipkart data**; the predictions describe that dataset only. The project is independent and is not affiliated with, sponsored or endorsed by Flipkart. The Flipkart name and logo are trademarks of their respective owner and are used only for identification.
+
+Released under the [MIT License](LICENSE).

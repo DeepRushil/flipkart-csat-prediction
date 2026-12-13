@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from dataclasses import dataclass
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 # Tried in order if the chosen model has been retired or is unavailable to this key (model names change over time).
@@ -71,3 +72,65 @@ def generate(prompt: str, key: str, model: str = DEFAULT_MODEL) -> tuple[str, st
                 return "", "Gemini rate limit reached. Wait a minute and try again."
             return "", f"Gemini request failed: {msg[:200]}"
     return "", f"No available Gemini model worked. Set GEMINI_MODEL in secrets. Last error: {last[:160]}"
+
+
+
+# ---------------------------------------------------------------------------------------------- providers
+@dataclass
+class Provider:
+    name: str            # "azure-openai" or "gemini"
+    key: str
+    model: str           # Azure: the deployment name
+    endpoint: str = ""
+    api_version: str = ""
+
+    @property
+    def label(self) -> str:
+        return "Azure OpenAI" if self.name == "azure-openai" else "Google Gemini"
+
+
+def _setting(secrets, name: str) -> str:
+    try:
+        v = secrets.get(name, "")
+        if v:
+            return str(v)
+    except Exception:
+        pass
+    return os.environ.get(name, "")
+
+
+def resolve_provider(secrets) -> Provider | None:
+    """Azure OpenAI is used when its three settings exist; otherwise Gemini; otherwise None (AI features switched off)."""
+    ep, k, dep = (_setting(secrets, n) for n in ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_API_KEY", "AZURE_OPENAI_DEPLOYMENT"))
+    if ep and k and dep:
+        return Provider("azure-openai", k, dep, ep.rstrip("/"), _setting(secrets, "AZURE_OPENAI_API_VERSION") or "2024-10-21")
+    key, _ = resolve_key(secrets)
+    return Provider("gemini", key, resolve_model(secrets)) if key else None
+
+
+def generate_text(p: Provider, prompt: str) -> tuple[str, str | None]:
+    """Return (text, error) using whichever provider is configured."""
+    return _azure_generate(p, prompt) if p.name == "azure-openai" else generate(prompt, p.key, p.model)
+
+
+def _azure_generate(p: Provider, prompt: str) -> tuple[str, str | None]:
+    try:
+        from openai import AzureOpenAI
+    except ImportError:
+        return "", "The openai package is not installed."
+    try:
+        client = AzureOpenAI(azure_endpoint=p.endpoint, api_key=p.key, api_version=p.api_version)
+        resp = client.chat.completions.create(model=p.model, max_completion_tokens=1500,
+                                              messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}])
+        text = (resp.choices[0].message.content or "").strip()
+        return (text, None) if text else ("", "The model returned an empty answer. Try rephrasing.")
+    except Exception as exc:
+        msg = str(exc).replace(p.key, "***")
+        low = msg.lower()
+        if "401" in low or "403" in low or "access denied" in low or "invalid" in low and "key" in low:
+            return "", "Azure OpenAI rejected the credentials. Check the endpoint and key."
+        if "deploymentnotfound" in low or "404" in low:
+            return "", "Azure OpenAI could not find that deployment. Check the deployment name."
+        if "429" in low or "rate" in low or "quota" in low:
+            return "", "Azure OpenAI rate limit reached. Wait a minute and try again."
+        return "", f"Azure OpenAI request failed: {msg[:200]}"

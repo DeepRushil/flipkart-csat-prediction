@@ -54,3 +54,38 @@ def test_falls_back_when_a_model_is_retired(monkeypatch):
     monkeypatch.setitem(_s.modules, "google.genai.types", ft)
     text, err = ai.generate("hi", "k")
     assert text == "ok answer" and err is None and len(calls) == 2
+
+
+def test_provider_selection(monkeypatch):
+    for k in ("GEMINI_API_KEY", "AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_API_KEY", "AZURE_OPENAI_DEPLOYMENT"):
+        monkeypatch.delenv(k, raising=False)
+    assert ai.resolve_provider({}) is None
+    assert ai.resolve_provider({"GEMINI_API_KEY": "g"}).name == "gemini"
+    az = {"AZURE_OPENAI_ENDPOINT": "https://x.openai.azure.com/", "AZURE_OPENAI_API_KEY": "k", "AZURE_OPENAI_DEPLOYMENT": "gpt"}
+    p = ai.resolve_provider({**az, "GEMINI_API_KEY": "g"})
+    assert p.name == "azure-openai" and p.endpoint == "https://x.openai.azure.com" and p.model == "gpt"
+    assert ai.resolve_provider({"AZURE_OPENAI_ENDPOINT": "https://x", "GEMINI_API_KEY": "g"}).name == "gemini"   # incomplete Azure config
+
+
+def test_azure_generate_and_error_hygiene(monkeypatch):
+    import sys as _s, types
+    seen = {}
+
+    class Chat:
+        def create(self, model, messages, max_completion_tokens):
+            seen.update(model=model, system=messages[0]["content"])
+            if seen.get("fail"):
+                raise RuntimeError("401 Access denied for key SECRETKEY")
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(message=types.SimpleNamespace(content="hello"))])
+
+    class FakeAzure:
+        def __init__(self, azure_endpoint, api_key, api_version):
+            self.chat = types.SimpleNamespace(completions=Chat())
+
+    mod = types.ModuleType("openai"); mod.AzureOpenAI = FakeAzure
+    monkeypatch.setitem(_s.modules, "openai", mod)
+    p = ai.Provider("azure-openai", "SECRETKEY", "my-deployment", "https://x", "2024-10-21")
+    assert ai.generate_text(p, "hi") == ("hello", None) and seen["model"] == "my-deployment"
+    seen["fail"] = True
+    text, err = ai.generate_text(p, "hi")
+    assert text == "" and "SECRETKEY" not in err and "credentials" in err

@@ -1,0 +1,46 @@
+artifact_path: /home/claude/repo/mlruns/1/models/m-b0b550482145411fae5b3f5aa6f0fa97/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict_proba
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.1
+model_id: m-b0b550482145411fae5b3f5aa6f0fa97
+model_size_bytes: 681859
+model_uuid: m-b0b550482145411fae5b3f5aa6f0fa97
+prompts: null
+run_id: 5c5e6c453183459c8e76dfe3c7d5c835
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "log_response_time", "required": true}, {"type":
+    "double", "name": "log_item_price", "required": true}, {"type": "double", "name":
+    "days_since_order", "required": true}, {"type": "double", "name": "report_hour",
+    "required": true}, {"type": "double", "name": "report_dow", "required": true},
+    {"type": "double", "name": "rt_invalid", "required": true}, {"type": "double",
+    "name": "has_order_id", "required": true}, {"type": "string", "name": "channel_name",
+    "required": true}, {"type": "string", "name": "category", "required": true}, {"type":
+    "string", "name": "Sub-category", "required": true}, {"type": "string", "name":
+    "Product_category", "required": true}, {"type": "string", "name": "Tenure Bucket",
+    "required": true}, {"type": "string", "name": "Agent Shift", "required": true},
+    {"type": "string", "name": "Agent_name", "required": true}, {"type": "string",
+    "name": "Supervisor", "required": true}, {"type": "string", "name": "Manager",
+    "required": true}]'
+  outputs: '[{"type": "long", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-13 08:59:25.167455'

@@ -1,0 +1,45 @@
+artifact_path: /home/claude/repo/mlruns/1/models/m-181c1b1a687e4c69bc3b5a340d6b1505/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict_proba
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.1
+model_id: m-181c1b1a687e4c69bc3b5a340d6b1505
+model_size_bytes: 681811
+model_uuid: m-181c1b1a687e4c69bc3b5a340d6b1505
+prompts: null
+run_id: 2818aa2730624fa79fd27d2b0c0fae11
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "log_response_time", "required": true}, {"type":
+    "double", "name": "log_item_price", "required": true}, {"type": "double", "name":
+    "days_since_order", "required": true}, {"type": "long", "name": "report_hour",
+    "required": true}, {"type": "long", "name": "report_dow", "required": true}, {"type":
+    "long", "name": "rt_invalid", "required": true}, {"type": "long", "name": "has_order_id",
+    "required": true}, {"type": "string", "name": "channel_name", "required": true},
+    {"type": "string", "name": "category", "required": true}, {"type": "string", "name":
+    "Sub-category", "required": true}, {"type": "string", "name": "Product_category",
+    "required": true}, {"type": "string", "name": "Tenure Bucket", "required": true},
+    {"type": "string", "name": "Agent Shift", "required": true}, {"type": "string",
+    "name": "Agent_name", "required": true}, {"type": "string", "name": "Supervisor",
+    "required": true}, {"type": "string", "name": "Manager", "required": true}]'
+  outputs: '[{"type": "long", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-13 08:59:44.854389'
