@@ -12,7 +12,7 @@
 ![Model](https://img.shields.io/badge/Model-LightGBM-2874F0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[**Open the live app**](https://flipkart-csat-gemini.streamlit.app/) · [**Read the notebook**](https://colab.research.google.com/drive/15MV347K4dOw7BwSNdDjBc_nGCdIGyPkZ?usp=sharing)
+[**Open the live app**](https://flipkart-csat-gemini.streamlit.app/) · [**Read the notebook**](https://colab.research.google.com/drive/1JZNCXqXWbDSvu-1eiTu1poGH_udQLRKg?usp=sharing)
 
 </div>
 
@@ -22,11 +22,12 @@
 
 After a support interaction, Flipkart asks the customer to rate it from 1 to 5 (the **CSAT score**). The rating only arrives *after* the experience has already gone well or badly. This project looks for the patterns behind low ratings and builds a model that estimates, for each support contact, **how likely the customer is to rate it 1-3**, so a team can step in while there is still time to fix it.
 
-The work has three parts:
+The work has four parts:
 
 1. **Exploratory analysis** of 85,907 support contacts: what separates happy customers from unhappy ones.
 2. **A classification model** (LightGBM) that scores the risk of a low rating, built without data leakage and evaluated with imbalance in mind.
-3. **An interactive web app** where you describe a contact, get its risk score, see what would lower it, and ask an AI assistant questions about the findings.
+3. **Azure ML tracking and registry** for the final model, so results are versioned and reproducible.
+4. **An interactive web app** where you describe a contact, get its risk score, see what would lower it, and ask an AI assistant questions about the findings.
 
 | | |
 |---|---|
@@ -111,10 +112,27 @@ Accuracy is deliberately not used: a model that always predicts "satisfied" woul
 
 ---
 
+## Azure Machine Learning
+
+The final model is tracked and registered in **Azure Machine Learning** (workspace in the East Asia region), so every result is reproducible and versioned.
+
+| Azure ML feature | What was done |
+|---|---|
+| **Data asset** | The dataset is registered as `flipkart-csat-data`, a versioned asset in the workspace. |
+| **Experiment tracking (MLflow)** | All four tuned models (Logistic Regression, Random Forest, XGBoost, LightGBM) are logged as runs in the `flipkart-csat-classification` experiment, with their hyperparameters, decision threshold and test metrics, so they can be compared side by side. |
+| **Model registry** | The final LightGBM pipeline is registered as `flipkart-csat-lightgbm`, with an input example and signature, and configured to return the probability of a low rating. |
+
+The notebook (section 9) connects to the workspace from Azure ML Studio or from any machine through a device-code sign-in. Outside Azure the section skips itself, so the notebook still runs end to end anywhere.
+
+**Next step:** deploy the registered model as an Azure ML managed online endpoint and have the Streamlit app call it as an API. The code for this is already in the notebook (switched off by default so it does not incur cost).
+
+---
+
 ## Tech stack
 
 **Analysis and modelling:** Python, pandas, NumPy, scikit-learn, LightGBM, XGBoost, imbalanced-learn, SHAP, SciPy, Matplotlib, Seaborn
 **App:** Streamlit, Plotly, Google Gemini API
+**Cloud and MLOps:** Azure Machine Learning (workspace, data assets, MLflow experiment tracking, model registry)
 **Workflow:** Google Colab, Git and GitHub, Streamlit Community Cloud, pytest
 
 ---
