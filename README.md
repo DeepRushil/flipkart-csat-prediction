@@ -76,6 +76,6 @@ pytest -q
 Push to GitHub, open [share.streamlit.io](https://share.streamlit.io), choose this repo and `app.py`, add the secret above.
 
 ## Author
-Built by **Rushil** - [LinkedIn](https://www.linkedin.com/in/deeprushil/) · [GitHub](https://github.com/DeepRushil)
+Built by **Deep Rushil** - [LinkedIn](https://www.linkedin.com/in/deeprushil/) · [GitHub](https://github.com/DeepRushil)
 
 > **Disclaimer.** This is a capstone project built for learning and portfolio purposes. It uses a historical, publicly shared customer-support dataset (28 Jul - 31 Aug 2023) and is **not real, live or current Flipkart data**. The project is independent and not affiliated with, sponsored or endorsed by Flipkart. The Flipkart name and logo are trademarks of their respective owner and are used only for identification. Code released under the MIT licence.

@@ -48,3 +48,9 @@ def test_extreme_inputs_do_not_crash():
 def test_band_boundaries():
     assert core.band(META["threshold"], META) == "high"
     assert core.band(META["overall_low_csat"] - 0.01, META) == "routine"
+
+
+def test_project_brief_covers_key_facts():
+    b = core.project_brief(META, "Deep Rushil", "https://www.linkedin.com/in/deeprushil/", "https://github.com/DeepRushil")
+    for needle in ("Deep Rushil", "NOT real, live or current", "Email cancellations", "39.1%", "Flipkart", "LightGBM"):
+        assert needle in b

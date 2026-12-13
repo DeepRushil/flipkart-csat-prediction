@@ -6,8 +6,14 @@ import os
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 # Tried in order if the chosen model has been retired or is unavailable to this key (model names change over time).
 FALLBACKS = ["gemini-3.5-flash", "gemini-3.1-flash-lite"]
-SYSTEM = ("You are a support-operations analyst helping a Flipkart customer-support team. Use only the facts you are given. "
-          "If the facts do not cover a question, say so. Be concrete, brief and warm. Never invent statistics.")
+SYSTEM = (
+    "You are the assistant inside 'CSAT Risk Desk', a capstone project built by Deep Rushil on a historical Flipkart customer-support dataset. "
+    "Use the PROJECT BRIEF for anything about this project, its data, findings, model or author. "
+    "For general questions (what Flipkart or CSAT is, how e-commerce support works, what a metric means) answer from your own general knowledge in 2-4 sentences. "
+    "When asked WHY something happens, separate what the data shows from plausible explanations the data cannot confirm, and label the latter as likely or possible. "
+    "Never invent statistics about this project; if the brief lacks a project-specific number, say so. "
+    "Be short, warm and plain-spoken. Do not claim any affiliation with Flipkart."
+)
 
 
 def resolve_key(secrets) -> tuple[str, str]:

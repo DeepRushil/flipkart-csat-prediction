@@ -114,3 +114,24 @@ def pick(options, *preferred):
         if p in options:
             return p
     return options[0]
+
+
+def project_brief(meta: dict, author: str = "Deep Rushil", linkedin: str = "", github: str = "") -> str:
+    """Verified facts about the project, given to the assistant so it can answer questions about the app, data and findings."""
+    e, tm = meta["eda"], meta["test_metrics"]
+    rt, ch = e["response_time"], e["channel"]
+    return f"""PROJECT BRIEF
+About: CSAT Risk Desk is a capstone project by {author} (LinkedIn: {linkedin}; GitHub: {github}). It predicts whether a customer-support contact will end with a low satisfaction (CSAT) rating of 1-3 out of 5. Flipkart is one of India's largest e-commerce companies; CSAT is a post-interaction survey score. The data is a historical, publicly shared dataset of {meta['n_rows']:,} contacts from 28 Jul to 31 Aug 2023. It is NOT real, live or current Flipkart data, and the project is not affiliated with Flipkart.
+Target: low CSAT = score 1-3 ({meta['overall_low_csat']:.1%} of contacts); scores are polarised (69% are 5s, 13% are 1s, scores 2-3 only 4.5%).
+Wait for first reply: low-rating rate {rt['0-5 min']['rate']:.1%} within 5 min, {rt['5-30 min']['rate']:.1%} for 5-30 min, {rt['30-60 min']['rate']:.1%} for 30-60 min, {rt['1-4 h']['rate']:.1%} for 1-4 h, {rt['>4 h']['rate']:.1%} beyond 4 h (10,660 contacts waited over 4 hours). Statistically significant (Mann-Whitney, p<0.001).
+Channel: Email {ch['Email']['rate']:.1%} (only 3% of volume), Inbound {ch['Inbound']['rate']:.1%}, Outcall {ch['Outcall']['rate']:.1%}.
+Email cancellations: by channel, low-rating rate for Cancellation is 39.1% on email vs 24.7% inbound and 20.2% outcall; Product Queries 40.0% email vs 23.6% inbound and 21.3% outcall; Order Related 29.7% email vs about 21% phone; Returns 25.6% email vs 14.6% inbound. Only Refund Related is equal across channels (about 18-19%). The data shows THAT email is worse but not WHY; plausible reasons (not proven by the data) are slower back-and-forth, no real-time clarification, and harder-to-resolve issues going to email.
+Categories: Cancellation 24.1%, Product Queries 23.1%, Order Related 21.4%, Feedback 20.1%, Returns 14.8% (51% of all contacts), Payments 14.7%.
+Worst sub-categories (n>=200): Technician Visit 36.0%, Seller Cancelled Order 34.6%, Installation/demo 27.7%; best: Signup Issues 7.2%, Return request 7.3%, Fraudulent User 8.1%.
+Products (order contacts): Furniture 34.0%, Mobile 33.4%, Home Appliances 31.7% vs LifeStyle 20.8%. Top price quartile (above Rs 2,700) 34.8% vs about 21% for cheaper quartiles.
+Agents: On-Job-Training agents handle 29.7% of contacts and have 20.0% low ratings vs 16.5% for others (z-test p<0.001); 64% of contacts are handled by agents with 90 days or less tenure. Morning shift 18.9% vs Split 12.9%. Agent-level spread is wide (94 agents above 30%, 110 below 8%).
+Trend: low-rating rate fell from about 18.5% in early August to about 15% in the last week.
+Data gaps: handling time is recorded for only 0.28% of contacts so it was not used; customer remarks were excluded from the model because they are written together with the rating (target leakage).
+Model: {meta['model_name']} chosen from Logistic Regression, Random Forest, XGBoost and LightGBM using cross-validated PR-AUC. Test results: recall {tm['Recall']:.0%}, precision {tm['Precision']:.0%}, ROC-AUC {tm['ROC_AUC']:.2f}, PR-AUC {tm['PR_AUC']:.2f} (random would be {meta['overall_low_csat']:.2f}). Flag threshold {meta['threshold']:.0%}. Riskiest 10% of contacts rate low 44.8% of the time (2.6x average); reviewing the top 30% reaches 55% of unhappy customers. Biggest drivers: response time, then issue sub-category and agent.
+Limits: moderate predictive power (the data lacks whether the issue was actually resolved), one month of data, scores rank risk rather than guarantee an outcome.
+Built with: Python, pandas, scikit-learn, LightGBM, SHAP, Plotly, Streamlit and the Gemini API."""

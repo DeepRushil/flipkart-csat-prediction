@@ -14,22 +14,26 @@ html, body, [class*="css"], .stApp {{ font-family: {FONT}; color: {INK}; }}
 #MainMenu, footer, [data-testid="stDecoration"] {{ visibility: hidden; height: 0; }}
 .block-container {{ padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1180px; }}
 h1, h2, h3, .serif {{ font-family: 'Fraunces', Georgia, serif !important; font-weight: 500 !important; letter-spacing: -0.01em; color: {INK}; }}
-h3 {{ font-size: 1.25rem !important; margin-top: .4rem; }}
+h3 {{ font-size: clamp(1.05rem, 1.7vw, 1.25rem) !important; margin-top: .4rem; line-height: 1.3 !important; overflow-wrap: break-word; }}
 [data-testid="stSidebar"] {{ background: #FBFAF6; border-right: 1px solid {LINE}; }}
 [data-testid="stSidebar"] .block-container {{ padding-top: 1.4rem; }}
 .eyebrow {{ font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: {MUTED}; font-weight: 600; margin: 1.1rem 0 .3rem; }}
 .hero-kicker {{ font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: {BLUE}; font-weight: 600; }}
-.hero-title {{ font-family: 'Fraunces', Georgia, serif; font-size: 2.35rem; line-height: 1.12; margin: .25rem 0 .5rem; font-weight: 500; }}
-.hero-sub {{ color: {MUTED}; font-size: 1.02rem; max-width: 46rem; margin-bottom: 1.2rem; }}
+.hero-title {{ font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.45rem, 2.7vw, 2.3rem); line-height: 1.15; margin: .25rem 0 .5rem; font-weight: 500; overflow-wrap: break-word; }}
+.hero-sub {{ color: {MUTED}; font-size: clamp(.9rem, 1.2vw, 1.02rem); max-width: 46rem; margin-bottom: 1.2rem; }}
 .card {{ background: #fff; border: 1px solid {LINE}; border-radius: 10px; padding: 1rem 1.15rem; height: 100%; }}
-.card .label {{ font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: {MUTED}; font-weight: 600; }}
-.card .value {{ font-family: 'Fraunces', Georgia, serif; font-size: 2rem; line-height: 1.15; margin: .15rem 0; }}
-.card .note {{ font-size: .86rem; color: {MUTED}; }}
+.card .label {{ font-size: clamp(.62rem, .8vw, .74rem); letter-spacing: .04em; text-transform: uppercase; color: {MUTED}; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }}
+.card .value {{ font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.3rem, 2.1vw, 2rem); line-height: 1.15; margin: .2rem 0; overflow-wrap: anywhere; }}
+.card .note {{ font-size: clamp(.74rem, .9vw, .86rem); color: {MUTED}; line-height: 1.35; overflow-wrap: anywhere; }}
 .verdict {{ border-left: 4px solid var(--c); background: #fff; border-radius: 0 10px 10px 0; padding: .9rem 1.1rem; margin: .4rem 0 1rem; border-top: 1px solid {LINE}; border-right: 1px solid {LINE}; border-bottom: 1px solid {LINE}; }}
-.verdict .t {{ font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; }}
+.verdict .t {{ font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.1rem, 1.8vw, 1.35rem); overflow-wrap: break-word; }}
 .verdict .d {{ color: {MUTED}; font-size: .95rem; margin-top: .15rem; }}
-.pill {{ display: inline-block; font-size: .8rem; background: #fff; border: 1px solid {LINE}; border-radius: 999px; padding: .15rem .7rem; margin: 0 .35rem .35rem 0; color: {INK}; }}
+.pill {{ display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: .8rem; background: #fff; border: 1px solid {LINE}; border-radius: 999px; padding: .15rem .7rem; margin: 0 .35rem .35rem 0; color: {INK}; }}
 .step {{ padding: .55rem .9rem; border-left: 2px solid {LINE}; margin-bottom: .45rem; font-size: .95rem; }}
+.byline {{ text-align: right; font-size: .85rem; color: {MUTED}; line-height: 1.5; }}
+.byline b {{ color: {INK}; font-size: 1rem; font-family: 'Fraunces', Georgia, serif; font-weight: 600; }}
+.byline a {{ color: {INK}; text-decoration: none; border-bottom: 1px solid {BLUE}; }}
+@media (max-width: 760px) {{ .byline {{ text-align: left; }} .block-container {{ padding-left: 1rem; padding-right: 1rem; }} .stTabs [data-baseweb="tab-list"] {{ gap: .8rem; overflow-x: auto; }} }}
 .footer {{ border-top: 1px solid {LINE}; margin-top: 3rem; padding-top: 1rem; color: {MUTED}; font-size: .85rem; }}
 .footer a {{ color: {INK}; text-decoration: none; border-bottom: 1px solid {BLUE}; }}
 .footer a:hover {{ color: {BLUE}; }}
@@ -59,6 +63,12 @@ def card(label: str, value: str, note: str = ""):
 def verdict(title: str, detail: str, colour: str):
     st.markdown(f"<div class='verdict' style='--c:{colour}'><div class='t'>{title}</div><div class='d'>{detail}</div></div>",
                 unsafe_allow_html=True)
+
+
+def byline(name: str, linkedin: str, github: str):
+    st.markdown(f"<div class='byline'>Built by<br><b>{name}</b><br>"
+                f"<a href='{linkedin}' target='_blank' rel='noopener noreferrer'>LinkedIn</a> &middot; "
+                f"<a href='{github}' target='_blank' rel='noopener noreferrer'>GitHub</a></div>", unsafe_allow_html=True)
 
 
 def footer(name: str, linkedin: str, github: str):

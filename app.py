@@ -14,7 +14,7 @@ import core
 import ui
 
 # ----- author credit: edit these two lines ---------------------------------------------------------------------------------
-AUTHOR = "Rushil"
+AUTHOR = "Deep Rushil"
 LINKEDIN_URL = "https://www.linkedin.com/in/deeprushil/"
 LOGO = os.path.join(os.path.dirname(__file__), "assets", "flipkart-logo.png")
 GITHUB_URL = "https://github.com/DeepRushil/flipkart-csat-prediction"
@@ -123,11 +123,13 @@ p = core.predict(model, meta, scenario)
 bnd = core.band(p, meta)
 
 # ============================================================ header
-lc, tc = st.columns([1, 14], vertical_alignment="center")
+lc, tc, bc = st.columns([1, 9, 3], vertical_alignment="center")
 lc.image(LOGO, width=58)
 with tc:
     ui.eyebrow("Flipkart customer support &middot; capstone project")
     st.markdown("<div class='hero-title' style='margin-top:0'>Which support contacts are about to go wrong?</div>", unsafe_allow_html=True)
+with bc:
+    ui.byline(AUTHOR, LINKEDIN_URL, GITHUB_URL)
 st.markdown(f"<div class='hero-sub'>A model trained on {meta['n_rows']:,} past contacts estimates the chance that a customer rates the experience "
             f"1-3 out of 5, so a team can step in while there is still time to fix it. Built on a historical dataset, not live data.</div>", unsafe_allow_html=True)
 mismatch = core.version_mismatch(meta)
@@ -271,8 +273,9 @@ with tab_ai:
         q = st.chat_input("e.g. Why are email cancellations so much worse?")
         if q:
             ss.chat.append(("user", q))
-            text, err = ask(f"Project facts: {facts()}\nAdditional context: overall low-rating rate {BASE:.1%}; email {E['channel']['Email']['rate']:.0%}, "
-                            f"trainees {E['tenure']['On Job Training']['rate']:.0%}.\nQuestion: {q}")
+            recent = "\n".join(f"{'User' if r == 'user' else 'Assistant'}: {m}" for r, m in ss.chat[-7:-1])
+            text, err = ask(f"{core.project_brief(meta, AUTHOR, LINKEDIN_URL, GITHUB_URL)}\n\nCONTACT CURRENTLY SELECTED IN THE SIDEBAR: {facts()}\n\n"
+                            f"{'RECENT CONVERSATION:' + chr(10) + recent + chr(10) + chr(10) if recent else ''}USER QUESTION: {q}")
             ss.chat.append(("assistant", err or text))
             st.rerun()
 
