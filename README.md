@@ -7,7 +7,8 @@
 **Predicting which customer-support contacts will end with an unhappy customer, and what to do about it.**
 
 [![Live app](https://img.shields.io/badge/Live%20app-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://flipkart-csat-gemini.streamlit.app/)
-[![Notebook](https://img.shields.io/badge/Notebook-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/15MV347K4dOw7BwSNdDjBc_nGCdIGyPkZ?usp=sharing)
+[![Notebook](https://img.shields.io/badge/Notebook-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/1JZNCXqXWbDSvu-1eiTu1poGH_udQLRKg?usp=sharing)
+[![GenAI](https://img.shields.io/badge/GenAI-Google%20Gemini-4285F4?logo=googlegemini&logoColor=white)](https://ai.google.dev/gemini-api/docs)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Model](https://img.shields.io/badge/Model-LightGBM-2874F0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -164,7 +165,7 @@ flipkart-csat-prediction/
 
 ## Run it yourself
 
-**The notebook.** Open it in [Google Colab](https://colab.research.google.com/drive/15MV347K4dOw7BwSNdDjBc_nGCdIGyPkZ?usp=sharing), upload `Customer_support_data.csv` when prompted and choose *Runtime, Run all*. It takes a few minutes and regenerates the model files.
+**The notebook.** Open it in [Google Colab](https://colab.research.google.com/drive/1JZNCXqXWbDSvu-1eiTu1poGH_udQLRKg?usp=sharing), upload `Customer_support_data.csv` when prompted and choose *Runtime, Run all*. It takes a few minutes and regenerates the model files.
 
 **The app locally.**
 
